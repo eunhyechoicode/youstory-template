@@ -169,11 +169,11 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <path d="M700 95H740M700 170H740"/><rect class="k" x="740" y="68" width="170" height="54"/><text x="825" y="100" text-anchor="middle">PostgreSQL</text><rect class="k" x="740" y="143" width="170" height="54"/><text x="825" y="175" text-anchor="middle">영상과 표지 파일</text></svg>
 <h3>코드를 쓰는 규칙: AGENTS.md</h3>
 <p>나중에 리팩토링에 시간을 쓰지 않도록 첫 commit부터 지킵니다. 시작 저장소의 <code>AGENTS.md</code>에 있고, <code>CLAUDE.md</code>는 그것을 읽어 옵니다. 이 문서는 무엇을 만드는지, <code>AGENTS.md</code>는 코드를 어떻게 쓰는지 정합니다. 둘이 다르면 이 문서를 따르고 <code>AGENTS.md</code>를 고칩니다. 이 문서는 저장소의 <code>docs/youstory-prd.html</code>에 있습니다.</p>
-<ul><li>기계가 볼 수 있는 규칙은 <code>tests/rules/</code>가 확인합니다: 파일은 300줄까지, 파일 이름은 kebab-case이고 <code>utils</code> 같은 이름은 쓰지 않기, 이름으로 export하기, import는 한 방향, enum의 낱말과 게임 이름을 글자로 다시 쓰지 않기, <code>process.env</code>와 지금 시각과 Node 버전은 정해진 파일에만, 타입 검사를 피하는 표시(<code>any</code>, <code>@ts-ignore</code>) 없음, 진짜 이메일과 폴더 주소 없음, 테스트는 코드 옆에 같은 이름으로, 옛 이름 없음, 주석은 한국어, shadcn의 파일을 고치지 않기, 부품은 <code>@/components</code>에서만 가져오고 <code>className</code>을 주지 않기, 색과 글꼴은 테마에서만.</li>
+<ul><li>기계가 볼 수 있는 규칙은 <code>tests/rules/</code>가 확인합니다: 파일은 300줄까지, 파일 이름은 kebab-case이고 <code>utils</code> 같은 이름은 쓰지 않기, 이름으로 export하기, import는 한 방향, enum의 낱말과 게임 이름을 글자로 다시 쓰지 않기, <code>process.env</code>와 지금 시각과 Node 버전은 정해진 파일에만, 타입 검사를 피하는 표시(<code>any</code>, <code>@ts-ignore</code>) 없음, 진짜 이메일과 폴더 주소 없음, 테스트는 코드 옆에 같은 이름으로, 옛 이름 없음, 주석은 한국어, shadcn의 파일을 고치지 않기, 부품은 <code>@/components</code>에서만 가져오고 <code>className</code>을 주지 않기, 색과 글꼴은 테마에서만, <code>fetch</code>는 <code>app/api.ts</code>에만, <code>/api/v1</code> 같은 주소의 글자는 <code>contract/</code>에만, 데이터베이스의 타입은 <code>Database</code> 하나로, 주소는 <code>addRoute</code>로 더하고 값을 돌려주기, 테스트용 데이터베이스는 <code>prepareTestDatabase</code>로, <code>index.ts</code>는 다른 폴더가 쓰는 것만 내놓기.</li>
 <li>코드의 모양은 Prettier가 정하고(<code>npm run format</code>), 함수의 길이와 복잡함은 ESLint가 숫자로 막습니다: 함수는 80줄, 인자는 4개, 겹침은 3단계까지. CI가 둘 다 확인합니다. 이 두 설정은 바꾸지 않습니다.</li>
 <li>API의 주소, JSON, 표와 칸의 이름을 짓는 법도 <code>AGENTS.md</code>에 정해 두었습니다.</li>
 <li><code>npm test</code>와 CI에 이 테스트가 들어갑니다. 규칙과 테스트는 더할 수만 있고, 느슨하게 하거나 지우거나 건너뛰지 않습니다.</li>
-<li><b>본보기는 <code>server/taxonomy/</code>입니다.</b> 장르 목록(<code>GET /api/v1/genres</code>) 하나를 주소에서 규칙, 데이터베이스, 테스트 세 가지까지 끝까지 만들어 두었습니다. 나머지 폴더는 모두 이것과 같은 모양으로 만듭니다. 서버의 뼈대(<code>server/app.ts</code>, <code>server/db/</code>, <code>server/middleware/request-id.ts</code>, 요청을 넘기는 <code>route.ts</code>, 화면이 서버를 부르는 <code>app/api.ts</code>)도 들어 있습니다. 그 밖의 본보기는 <code>config.ts</code>, <code>permissions.ts</code>, <code>depends.ts</code>, 역할마다 파일을 나눈 <code>fake-google/</code>입니다. 본보기를 확인받으려고 멈추지 않습니다.</li></ul>
+<li><b>본보기는 <code>server/taxonomy/</code>입니다.</b> 장르 목록(<code>GET /api/v1/genres</code>) 하나를 주소에서 규칙, 데이터베이스, 테스트 세 가지까지 끝까지 만들어 두었습니다. 나머지 폴더는 모두 이것과 같은 모양으로 만듭니다. 서버의 뼈대(<code>server/app.ts</code>, <code>server/db/</code>, <code>server/hono.ts</code>의 <code>addRoute</code>, <code>server/input.ts</code>의 <code>readInput</code>, <code>server/middleware/</code>의 요청 번호와 오류 대답, 요청을 넘기는 <code>route.ts</code>, 화면이 서버를 부르는 <code>app/api.ts</code>)도 들어 있습니다. 그 밖의 본보기는 <code>config.ts</code>, <code>permissions.ts</code>, <code>depends.ts</code>, 역할마다 파일을 나눈 <code>fake-google/</code>입니다. 이 문서에 이름이 나오지만 시작 저장소에 없는 것(<code>can</code>, <code>requirePermission</code>, 나머지 middleware, 게임의 <code>index.html</code> 등)은 개발팀이 그 이름으로 만듭니다. 본보기를 확인받으려고 멈추지 않습니다.</li></ul>
 <h3>server 폴더의 구조</h3>
 <p>폴더 이름이 곧 개념입니다. 처음 보는 사람이 폴더 하나만 읽고 그 개념을 이해할 수 있어야 합니다. 시작 저장소의 <code>server/README.md</code>와 폴더마다 있는 <code>README.md</code>를 따르고, 규칙을 바꾸면 README도 함께 고칩니다.</p>
 <div class="x"><table><tr><th>묶음</th><th>폴더</th><th>답하는 질문</th></tr>
@@ -196,7 +196,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <tr><td>Repository</td><td style="white-space:normal">폴더마다 <code>repository.ts</code></td><td style="white-space:normal">Drizzle은 여기에만. 규칙은 데이터베이스 없이 테스트함</td></tr>
 <tr><td>Unit of Work</td><td style="white-space:normal"><code>db/unit-of-work.ts</code></td><td style="white-space:normal">한 일과 활동 기록을 함께 저장하거나 함께 되돌림</td></tr>
 <tr><td>Null Object</td><td style="white-space:normal"><code>authorization/</code>의 손님</td><td style="white-space:normal">로그인하지 않은 사람도 <code>guest</code> 역할을 가진 사람으로 다룸</td></tr>
-<tr><td>Dependency Injection</td><td style="white-space:normal"><code>depends.ts</code>, 폴더마다 <code>routes.ts</code></td><td style="white-space:normal">주소가 필요한 것을 직접 만들지 않고 받음</td></tr>
+<tr><td>Dependency Injection</td><td style="white-space:normal"><code>depends.ts</code>, <code>hono.ts</code>의 <code>addRoute</code>, 폴더마다 <code>routes.ts</code></td><td style="white-space:normal">주소가 필요한 것을 직접 만들지 않고 받음</td></tr>
 <tr><td>Chain of Responsibility</td><td style="white-space:normal"><code>middleware/</code></td><td style="white-space:normal">Hono의 middleware로 요청 번호, 추적, 같은 사이트 확인, 로그인 확인을 차례로 지남</td></tr></table></div>
 <ul><li>표에 있는 것은 모두 씁니다. 표에 없는 곳에 더 쓰려면 푸는 문제를 <code>PATTERNS.md</code>에 적습니다. class로 만들지 않아도 되고, 함수로 만들어도 같은 pattern입니다.</li>
 <li>쓰지 않는 곳: 권한은 대상을 읽은 다음에야 알 수 있어서 middleware가 아니라 규칙에서 <code>can</code>으로 확인합니다. 활동 기록은 한 일과 함께 저장되어야 해서 따로 알리는 방식(Observer)을 쓰지 않습니다. 장르는 두 층뿐이라 Composite을 쓰지 않습니다.</li></ul>
@@ -210,7 +210,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 )</code></pre>
 <ul><li><code>/api/v1/*</code>의 주소는 모두 <code>addRoute</code> 한 번으로 더합니다. 현재 사용자, 권한 확인, repository를 이렇게 받고 주소 안에서 직접 만들지 않습니다. 주소는 <code>Response</code>가 아니라 대답할 값을 돌려주고, 그 값이 <code>contract/</code>의 모양인지는 <code>addRoute</code>가 확인합니다.</li>
 <li>repository는 데이터베이스를 받아 만드는 class입니다: <code>new GenreRepository(database)</code>. 그래서 같은 코드가 평소에도, unit of work 안에서도, 테스트용 데이터베이스에서도 돌아갑니다.</li>
-<li>같은 dependency는 요청마다 한 번만 실행합니다. 테스트는 <code>overrides</code>로 가짜를 넣고 끝나면 비웁니다.</li>
+<li>같은 dependency는 요청마다 한 번만 실행합니다. 테스트는 <code>overrides</code>로 가짜를 넣고 끝나면 비웁니다. 데이터베이스는 <code>prepareTestDatabase()</code> 한 줄이 테스트용으로 바꿔 줍니다.</li>
 <li>모든 요청에 똑같이 하는 일은 middleware, 주소마다 다른 것은 dependency입니다. 대상을 봐야 아는 <code>:own</code> 권한은 <code>requirePermission</code>이 아니라 규칙에서 <code>can</code>으로 확인합니다.</li>
 <li>Unit of Work는 dependency로 만들지 않고 규칙 안에서 부릅니다. 그래야 저장이 끝난 다음에 대답합니다.</li>
 <li><b>같은 일을 하는 방법은 하나입니다.</b> 시작 저장소에 도우미가 있으면(<code>addRoute</code>, <code>call</code>, <code>repository</code>, <code>prepareTestDatabase</code>, <code>unitOfWork</code>, <code>readInput</code>) 그 속을 손으로 다시 쓰지 않고, 같은 일을 하는 두 번째 도우미도 만들지 않습니다. 쓰는 자리에는 옆의 것과 다른 것만 적습니다. 아직 쓰는 곳이 없는 export, 옵션, 타입은 만들지 않습니다. 자세한 규칙은 <code>AGENTS.md</code>의 "Simple first"에 있습니다.</li></ul>
@@ -242,7 +242,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <tr><td style="white-space:normal">설정과 secrets의 값</td><td><code>.env</code>, 실제 서비스는 서버의 환경 변수</td><td><b>올리지 않음</b></td></tr>
 <tr><td style="white-space:normal">규칙의 숫자 (168시간, 3위 안, 10개, 200MB …)</td><td><code>server/policy.ts</code></td><td>올림</td></tr>
 <tr><td style="white-space:normal">지금 시각</td><td><code>server/clock.ts</code></td><td>올림</td></tr>
-<tr><td style="white-space:normal">오류의 종류와 대답의 모양</td><td><code>server/errors.ts</code></td><td>올림</td></tr>
+<tr><td style="white-space:normal">오류의 종류와 대답의 모양</td><td>종류는 <code>server/errors.ts</code>, 모양은 <code>contract/errors.ts</code></td><td>올림</td></tr>
 <tr><td style="white-space:normal">역할과 권한</td><td><code>server/authorization/permissions.ts</code></td><td>올림</td></tr>
 <tr><td style="white-space:normal">표의 모양</td><td><code>server/db/schema.ts</code></td><td>올림</td></tr>
 <tr><td style="white-space:normal">요청과 대답의 모양</td><td><code>contract/</code> (zod)</td><td>올림</td></tr>

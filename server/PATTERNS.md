@@ -13,7 +13,7 @@ pattern은 자주 만나는 문제를 푸는 이름 있는 방법입니다. **�
 | Repository | 규칙이 SQL을 몰라야 한다 | 폴더마다 `repository.ts` |
 | Unit of Work | 여러 저장이 함께 되거나 함께 안 되어야 한다 | `db/unit-of-work.ts` |
 | Null Object | "없음"을 따로 다루지 않는다 | `authorization/`의 손님 |
-| Dependency Injection | 필요한 것을 직접 만들지 않고 받는다 | `depends.ts`, 폴더마다 `routes.ts` |
+| Dependency Injection | 필요한 것을 직접 만들지 않고 받는다 | `depends.ts`, `hono.ts`의 `addRoute`, 폴더마다 `routes.ts` |
 | Chain of Responsibility | 요청이 여러 단계를 차례로 지난다 | `middleware/` |
 
 ## Singleton: 하나만

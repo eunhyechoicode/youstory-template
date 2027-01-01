@@ -15,9 +15,9 @@
 
 개념을 받쳐 주는 폴더: [`catalog/`](catalog/README.md)(시리즈와 회차), [`games/`](games/README.md)(영상 사이의 게임과 결과에 따른 다음 영상), [`middleware/`](middleware/README.md)(모든 요청이 지나는 길), [`db/`](db/README.md)(PostgreSQL 연결, 표의 모양, migration).
 
-설정과 secrets는 [`config.ts`](config.ts)에서만 읽고, 규칙에 나오는 숫자는 [`policy.ts`](policy.ts)에만 적습니다. 지금 시각은 [`clock.ts`](clock.ts)에서만 묻고, 오류의 종류와 대답의 모양은 [`errors.ts`](errors.ts)에 있습니다.
+설정과 secrets는 [`config.ts`](config.ts)에서만 읽고, 규칙에 나오는 숫자는 [`policy.ts`](policy.ts)에만 적습니다. 지금 시각은 [`clock.ts`](clock.ts)에서만 묻고, 오류의 종류는 [`errors.ts`](errors.ts)에, 오류 대답의 모양은 [`../contract/errors.ts`](../contract/errors.ts)에 있습니다.
 
-역할과 권한은 [`authorization/permissions.ts`](authorization/permissions.ts) 한 파일에만 적습니다. 주소가 필요한 것을 받는 방법은 [`depends.ts`](depends.ts)에 있습니다.
+역할과 권한은 [`authorization/permissions.ts`](authorization/permissions.ts) 한 파일에만 적습니다. 주소가 필요한 것을 받는 방법은 [`depends.ts`](depends.ts)에 있고, 주소는 [`hono.ts`](hono.ts)의 `addRoute`로 더합니다.
 
 ## 본보기: `taxonomy/`
 

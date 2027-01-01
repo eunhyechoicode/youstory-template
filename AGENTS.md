@@ -35,7 +35,7 @@ The versions in `package.json` are fixed: do not change them.
 | The list of what `.env` needs | `.env.example` | secrets are marked `[SECRET]` and left empty (test) |
 | Numbers in the product rules | `server/policy.ts` | once, with the unit in the name |
 | The time now | `server/clock.ts` | nobody else calls `Date.now()`, `new Date()` or SQL `now()` (test) |
-| Kinds of errors and the shape of an error answer | `server/errors.ts` | |
+| Kinds of errors and their status | `server/errors.ts` | the shape of an error answer is `contract/errors.ts`: the server makes it, the screen reads it |
 | Roles and permissions | `server/authorization/permissions.ts` | |
 | Games and their outcomes | `games/<id>/game.json` | no game id in `server/` or `app/` (test) |
 | Genres | the database | an operator changes them |
@@ -74,7 +74,7 @@ The versions in `package.json` are fixed: do not change them.
   action that is no plain change is a verb at the end: `POST /api/v1/series/:id/hide`.
 - JSON is in camelCase. A time is ISO 8601 with its offset. A list answers
   `{ "items": [...], "nextCursor": "..." | null }`. Creating answers 201, deleting 204, and
-  every error has the shape of `server/errors.ts`.
+  every error has the shape of `contract/errors.ts`.
 - Tables and columns are in snake_case; the code reads them in camelCase through
   `server/db/schema.ts`. A table of things is plural (`episodes`); the PRD's names stand as
   written (`request_log`, `user_roles`).
