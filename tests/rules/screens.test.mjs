@@ -99,3 +99,24 @@ test('colours and fonts come only from the theme', () => {
     .map(([file]) => file)
   expectNone(found, 'Use a name of the theme, such as bg-primary or text-muted-foreground.')
 })
+
+// 모드를 아는 곳은 app/theme-mode.ts와 테마 파일 둘뿐입니다. 화면은 테마의 이름만 쓰므로 모드마다 색을 따로 적지 않습니다.
+test('the mode of the theme is known in one place', () => {
+  const themeFiles = ['app/index.css', 'app/layout.tsx', 'app/theme-mode.ts']
+  const second = /\bdark:|['"`](dark|light)['"`]|localStorage|prefers-color-scheme|next-themes/
+  const found = [...text]
+    .filter(
+      ([file]) =>
+        /^(app|components\/wrappers)\//.test(file) &&
+        /\.(tsx?|css)$/.test(file) &&
+        !themeFiles.includes(file) &&
+        !isTest(file),
+    )
+    .filter(([, source]) => second.test(source))
+    .map(([file]) => file)
+  assert.ok(
+    !readFileSync('package.json', 'utf8').includes('next-themes'),
+    'The mode is a cookie and a class: no next-themes.',
+  )
+  expectNone(found, 'Use ThemeMode of app/theme-mode.ts and a name of the theme. Write no dark: class.')
+})

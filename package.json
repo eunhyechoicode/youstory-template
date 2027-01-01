@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "tsx --env-file=.env --test \"tests/rules/*.test.mjs\" \"server/**/*.test.ts\" \"contract/*.test.ts\" \"fake-google/*.test.ts\"",
+    "test": "tsx --env-file=.env --test \"tests/rules/*.test.mjs\" \"server/**/*.test.ts\" \"contract/*.test.ts\" \"app/**/*.test.ts\" \"fake-google/*.test.ts\"",
     "ui:add": "node scripts/ui.mjs",
     "db:generate": "drizzle-kit generate",
     "openapi": "tsx scripts/openapi.ts"

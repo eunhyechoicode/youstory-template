@@ -44,6 +44,7 @@ The versions in `package.json` are fixed: do not change them.
 | Shape of the tables | `server/db/schema.ts` | migrations are generated from it, never written by hand |
 | Addresses, and the shape of requests and answers | `contract/<concept>.ts`, in zod | the server checks with it, `app/api.ts` takes its types from it, `npm run openapi` writes `server/openapi.json` from it (test). `contract/` imports nothing of ours but a file of enums, such as `permissions.ts` (test) |
 | Colours, fonts, radius | `app/index.css` and `app/layout.tsx` | the owner replaces these two files with a theme from tweakcn; do not change them (test) |
+| Dark and light mode | `app/theme-mode.ts` | the mode is the class on `<html>` and the cookie `theme`; nobody else types `dark` or `light` (test) |
 | Components of shadcn | `components/ui/` | never edited; screens reach them only through `components/index.ts` (test) |
 
 - No default stands twice. A wrong setting is named together with what is allowed.
@@ -145,6 +146,8 @@ broke one of them.
   palette class such as `bg-red-500`, no hex or `oklch()` colour, no font outside the theme and no
   downloaded font (`next/font`, `@font-face`, a link to a font site): the theme uses the fonts of
   the computer. A game's own drawing inside `games/` is free. (test)
+- A screen and a wrapper write no colour for one mode: no `dark:` class, no `localStorage`, no
+  `prefers-color-scheme`, no `next-themes`. A name of the theme is right in both modes. (test)
 
 ## Safety
 - The server checks every permission with `can` or `requirePermission`; hiding a button is not

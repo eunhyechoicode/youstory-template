@@ -28,4 +28,4 @@ import { Button, Card, Input } from '@/components'
 
 wrapper는 `className`을 받지 않습니다. 대신 `fullWidth`처럼 뜻이 있는 이름을 받습니다. 색은 `bg-primary`, `text-muted-foreground`처럼 테마의 이름만 씁니다. `bg-red-500` 같은 색은 쓰지 않습니다. 그래야 테마를 바꾸면 모두 함께 바뀝니다.
 
-**테마**는 `app/index.css`와 `app/layout.tsx` 두 파일이 정합니다. [tweakcn](https://tweakcn.com/editor/theme)에서 받은 것으로 이 둘만 바꾸면 됩니다.
+**테마**는 `app/index.css`와 `app/layout.tsx` 두 파일이 정합니다. [tweakcn](https://tweakcn.com/editor/theme)에서 받은 것으로 이 둘만 바꾸면 됩니다. 밝은 모드와 어두운 모드의 색이 모두 `index.css`에 있으므로, wrapper에도 `dark:`로 시작하는 class를 쓰지 않습니다.
