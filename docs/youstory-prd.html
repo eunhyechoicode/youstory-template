@@ -340,6 +340,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <tr><td>CI를 바꿔도 되나</td><td style="white-space:normal">단계를 더할 수만 있습니다(브라우저 테스트, Playwright의 브라우저 설치). 있는 단계를 빼거나 실패해도 지나가게 하지 않습니다</td></tr>
 <tr><td>저장소의 설정을 바꿔도 되나</td><td style="white-space:normal">안 됩니다. branch 보호, 공개 여부, secret은 건드리지 않습니다</td></tr>
 <tr><td>데이터베이스나 도구가 컨테이너에 없으면</td><td style="white-space:normal">PostgreSQL은 컨테이너 옆에 켜져 있고 <code>DB_*</code>로 닿습니다. Node, gitleaks, Playwright의 브라우저는 컨테이너에 있습니다. 없어 보이면 <code>mise install</code>과 <code>npm run setup</code>을 다시 실행합니다. Docker를 설치하지 않습니다</td></tr>
+<tr><td>두 사람이 한 컨테이너에서 동시에 <code>npm run dev</code>를 켜도 되나</td><td style="white-space:normal">그대로는 안 됩니다. 포트 3000과 9000, 개발용 데이터베이스 하나를 함께 쓰기 때문입니다. 동시에 켜야 하면 포트를 환경 변수로 바꿔서 켭니다. 테스트는 자기 데이터베이스와 빈 포트를 써서 동시에 돌려도 됩니다</td></tr>
 <tr><td>commit 메시지의 언어</td><td style="white-space:normal">자유입니다. PR의 제목과 설명만 한국어입니다</td></tr>
 <tr><td>화면에 보이는 시각</td><td style="white-space:normal">서울 시각으로 보여 줍니다</td></tr>
 <tr><td>시리즈, 회차, 올린 영상의 개수에 한도가 있나</td><td style="white-space:normal">없습니다. 한도는 이 문서에 적힌 것뿐입니다</td></tr>

@@ -13,7 +13,7 @@ let server: Server
 // 비어 있는 포트를 하나 받아 옵니다. 그래서 두 사람이 동시에 테스트해도 부딪히지 않습니다.
 const freePort = () =>
   new Promise<number>((resolve) => {
-    const probe = createServer().listen(0, 'localhost', () => {
+    const probe = createServer().listen(0, '127.0.0.1', () => {
       const { port } = probe.address() as AddressInfo
       probe.close(() => resolve(port))
     })
@@ -23,7 +23,7 @@ before(async () => {
   const port = await freePort()
   issuer = `http://localhost:${port}`
   server = createFakeGoogle({ issuer, clientId: 'id', clientSecret: 'secret', redirectUris: [redirectUri] })
-  await new Promise<void>((resolve) => server.listen(port, 'localhost', resolve))
+  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve))
 })
 after(() => server.close())
 

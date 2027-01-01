@@ -80,3 +80,12 @@ test('an address of the API is written once, in contract/', () => {
     .map(([file]) => file)
   expectNone(found, 'Use the endpoint of contract/, or API_V1.')
 })
+
+test('AGENTS.md holds only what we wrote', () => {
+  const config = text.get('next.config.ts') ?? ''
+  const found = [
+    ...(/agentRules: false/.test(config) && /agentUpgrade: false/.test(config) ? [] : ['next.config.ts']),
+    ...(/nextjs-agent/.test(text.get('AGENTS.md') ?? '') ? ['AGENTS.md'] : []),
+  ]
+  expectNone(found, 'next dev must not write into AGENTS.md: keep agentRules and agentUpgrade off.')
+})
