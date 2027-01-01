@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from server.clock import set_now_for_test
+from server.clock import clock
 from server.db.models import Genre
 from server.db.unit_of_work import unit_of_work
 from server.taxonomy import add_first_genres
@@ -16,7 +16,7 @@ from server.taxonomy.repository import GenreRepository
 @pytest.fixture(autouse=True)
 def real_time_again() -> Iterator[None]:
     yield
-    set_now_for_test(None)
+    clock.set_for_test(None)
 
 
 def test_an_empty_database_gets_the_first_genres_once_and_not_again(session: Session) -> None:
@@ -30,7 +30,7 @@ def test_an_empty_database_gets_the_first_genres_once_and_not_again(session: Ses
 
 
 def test_created_at_comes_from_the_clock_not_from_the_database(session: Session) -> None:
-    set_now_for_test(datetime.fromisoformat("2027-01-08T00:00:00+09:00"))
+    clock.set_for_test(datetime.fromisoformat("2027-01-08T00:00:00+09:00"))
     GenreRepository(session).add_top_with_children("다큐멘터리", ["자연"])
     made = session.scalars(select(Genre).where(Genre.name == "자연")).one()
     assert made.created_at.astimezone(UTC).isoformat() == "2027-01-07T15:00:00+00:00"

@@ -21,7 +21,7 @@ FastAPI로 만든 서버입니다. 폴더 이름이 곧 개념입니다. 궁금�
 |---|---|
 | 설정과 secrets | [`config.py`](config.py). 여기서만 읽습니다 |
 | 규칙에 나오는 숫자 | [`policy.py`](policy.py) |
-| 지금 시각 | [`clock.py`](clock.py) |
+| 지금 시각 | [`clock.py`](clock.py): `clock.now()` |
 | 오류의 종류와 오류 대답의 모양 | [`errors.py`](errors.py) |
 | 역할과 권한 | [`authorization/permissions.py`](authorization/permissions.py) |
 | 대답의 공통 모양 (camelCase, 목록) | [`api_model.py`](api_model.py) |
@@ -41,7 +41,7 @@ GET /api/v1/genres
 
 ```python
 @router.get("", summary="큰 장르와 그 아래의 세부 장르")
-def list_genres(genres: Annotated[GenreRepository, Depends()]) -> Page[schemas.TopGenre]:
+def list_genres(genres: Annotated[GenreRepository, Depends()]) -> Page[TopGenrePublic]:
     return Page(items=to_genre_tree(genres.find_all()), next_cursor=None)
 ```
 
@@ -58,7 +58,7 @@ def list_genres(genres: Annotated[GenreRepository, Depends()]) -> Page[schemas.T
 |---|---|
 | `README.md` | 개념, 규칙, 예. 코드를 몰라도 읽을 수 있게 |
 | `rules.py` | 규칙만. 데이터베이스와 HTTP를 모름 |
-| `schemas.py` | 요청과 대답의 모양 (Pydantic) |
+| `schemas.py` | 요청과 대답의 모양 (Pydantic). 대답의 이름은 `Public`으로 끝남: 표 `Genre`, 대답 `GenrePublic` |
 | `repository.py` | SQLAlchemy로 데이터베이스를 읽고 쓰는 곳. 여기뿐 |
 | `routes.py` | 주소를 받아 rules와 repository를 부름 |
 | `__init__.py` | 다른 폴더에 내놓는 것 |

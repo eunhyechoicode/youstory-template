@@ -3,17 +3,16 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from sqlalchemy.orm import Session
 
 from server.db.engine import get_engine
 from server.db.migrate import migrate_database
+from server.db.session import open_session
 from server.taxonomy import add_first_genres
 
 
 @asynccontextmanager
 async def start(_app: FastAPI) -> AsyncIterator[None]:
-    engine = get_engine()
-    migrate_database(engine)
-    with Session(engine) as session:
+    migrate_database(get_engine())
+    with open_session() as session:
         add_first_genres(session)
     yield

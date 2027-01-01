@@ -1,7 +1,7 @@
 // 홈. 본보기로 장르를 읽어 보여 줍니다: 서버의 list_genres를 화면은 listGenres()로 부릅니다.
 import { useLoaderData } from 'react-router'
 import { Button } from '@/components'
-import { listGenres } from '../api'
+import { listGenres } from '@/api'
 
 export async function loadHome() {
   const { data } = await listGenres()

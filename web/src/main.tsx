@@ -1,9 +1,9 @@
-// 화면이 시작하는 곳. 그리기 전에 모드를 먼저 붙여서 색이 깜빡이지 않습니다.
+// 화면이 시작하는 곳. 화면을 그리기 전에 저장된 모드를 먼저 붙입니다.
 import './index.css'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
-import { router } from './router'
-import { applyThemeMode, readThemeMode } from './theme-mode'
+import { router } from '@/router'
+import { applyThemeMode, readThemeMode } from '@/theme-mode'
 
 applyThemeMode(readThemeMode())
 

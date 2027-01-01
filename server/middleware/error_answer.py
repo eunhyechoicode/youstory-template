@@ -18,6 +18,7 @@ FIELD_MESSAGES = {
     "string_too_long": "너무 깁니다.",
 }
 WRONG_VALUE = "값이 틀렸습니다."
+METHOD_NOT_ALLOWED = 405
 
 
 def to_response(error: AppError, request: Request) -> JSONResponse:
@@ -39,7 +40,10 @@ def add_error_answers(app: FastAPI) -> None:
         return to_response(AppError(ErrorCode.INVALID_INPUT, "입력을 확인해 주세요.", fields), request)
 
     @app.exception_handler(HTTPException)
-    def answer_not_found(request: Request, _error: HTTPException) -> JSONResponse:
+    def answer_no_such_route(request: Request, error: HTTPException) -> JSONResponse:
+        # FastAPI가 주소를 찾다가 던집니다: 주소는 있는데 방법(GET, POST)이 다르면 405, 주소가 없으면 404.
+        if error.status_code == METHOD_NOT_ALLOWED:
+            return to_response(AppError(ErrorCode.METHOD_NOT_ALLOWED, "이 주소에서 쓸 수 없는 방법입니다."), request)
         return to_response(AppError(ErrorCode.NOT_FOUND, "없는 주소입니다."), request)
 
     @app.exception_handler(Exception)

@@ -18,7 +18,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Page_TopGenre_"
+                  "$ref": "#/components/schemas/Page_TopGenrePublic_"
                 }
               }
             }
@@ -59,6 +59,7 @@
           "login_required",
           "not_allowed",
           "not_found",
+          "method_not_allowed",
           "conflict",
           "unexpected"
         ],
@@ -94,7 +95,7 @@
         ],
         "title": "ErrorDetail"
       },
-      "Genre": {
+      "GenrePublic": {
         "properties": {
           "id": {
             "type": "string",
@@ -111,13 +112,13 @@
           "id",
           "name"
         ],
-        "title": "Genre"
+        "title": "GenrePublic"
       },
-      "Page_TopGenre_": {
+      "Page_TopGenrePublic_": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/TopGenre"
+              "$ref": "#/components/schemas/TopGenrePublic"
             },
             "type": "array",
             "title": "Items"
@@ -139,9 +140,9 @@
           "items",
           "nextCursor"
         ],
-        "title": "Page[TopGenre]"
+        "title": "Page[TopGenrePublic]"
       },
-      "TopGenre": {
+      "TopGenrePublic": {
         "properties": {
           "id": {
             "type": "string",
@@ -154,7 +155,7 @@
           },
           "children": {
             "items": {
-              "$ref": "#/components/schemas/Genre"
+              "$ref": "#/components/schemas/GenrePublic"
             },
             "type": "array",
             "title": "Children"
@@ -166,7 +167,7 @@
           "name",
           "children"
         ],
-        "title": "TopGenre"
+        "title": "TopGenrePublic"
       }
     }
   }

@@ -18,6 +18,8 @@ OLD_NAMES = [
     "npm run db:generate",
     "fake-google/",
     "contract/",
+    "set_now_for_test",
+    "TopGenre",
 ]
 OURS = ("web/src/", "web/scripts/", "server/", "fake_google/", "scripts/", "tests/")
 KEBAB = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+)*|[A-Z]+\.md")

@@ -9,6 +9,7 @@ class ErrorCode(StrEnum):
     LOGIN_REQUIRED = "login_required"
     NOT_ALLOWED = "not_allowed"
     NOT_FOUND = "not_found"
+    METHOD_NOT_ALLOWED = "method_not_allowed"
     CONFLICT = "conflict"
     UNEXPECTED = "unexpected"
 
@@ -18,6 +19,7 @@ STATUS: dict[ErrorCode, int] = {
     ErrorCode.LOGIN_REQUIRED: 401,
     ErrorCode.NOT_ALLOWED: 403,
     ErrorCode.NOT_FOUND: 404,
+    ErrorCode.METHOD_NOT_ALLOWED: 405,
     ErrorCode.CONFLICT: 409,
     ErrorCode.UNEXPECTED: 500,
 }

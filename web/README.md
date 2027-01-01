@@ -38,6 +38,7 @@ export function HomePage() {
 - 서버는 `src/api/`의 함수로만 부릅니다: `await listGenres()`. 주소(`/api/v1/...`)와 `fetch`를 손으로 적지 않습니다. 서버의 주소가 바뀌면 `make openapi`를 다시 실행합니다.
 - 읽기는 `loader`에서 합니다. 서버가 오류로 답하면 `error-page.tsx`가 오류의 말과 요청 번호를 보여 줍니다.
 - 입력 칸은 react-hook-form으로 만듭니다. 길이 같은 제한은 화면에 적지 않습니다. 서버가 틀린 칸을 `fields`로 알려 주면 `setError`로 그 칸 아래에 보여 줍니다. 그래야 숫자가 `server/policy.py` 한곳에만 있습니다.
+- 가져올 때는 `@/`로 시작합니다: `@/api`, `@/components`. `../`는 쓰지 않습니다.
 - 부품은 `import { Button } from '@/components'`로만 가져옵니다. 부품에 `className`을 주지 않습니다.
 - 한 화면만 쓰는 부품은 그 화면 파일 옆에, 여러 화면이 쓰는 부품은 `src/parts/`에 둡니다.
 - 색과 글꼴은 테마의 이름(`bg-primary`)만 씁니다.

@@ -3,7 +3,7 @@ from collections.abc import Sequence
 
 from sqlalchemy import func, select
 
-from server.clock import now
+from server.clock import clock
 from server.db.models import Genre
 from server.db.session import SessionDep
 
@@ -29,7 +29,7 @@ class GenreRepository:
 
     def add_top_with_children(self, name: str, children: list[str]) -> None:
         """큰 장르 하나와 그 아래의 세부 장르를 더합니다."""
-        created_at = now()
+        created_at = clock.now()
         top = Genre(name=name, created_at=created_at)
         self._session.add(top)
         self._session.flush()  # 데이터베이스가 만든 id를 받아 옵니다.

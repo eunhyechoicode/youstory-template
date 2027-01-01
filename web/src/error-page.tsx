@@ -1,6 +1,6 @@
 // 화면을 그리다 실패했을 때와 없는 주소일 때 보이는 화면. 서버가 말한 이유와 요청 번호를 보여 줍니다.
 import { useRouteError } from 'react-router'
-import type { ErrorAnswer } from './api'
+import type { ErrorAnswer } from '@/api'
 
 const isErrorAnswer = (value: unknown): value is ErrorAnswer =>
   typeof value === 'object' && value !== null && 'error' in value

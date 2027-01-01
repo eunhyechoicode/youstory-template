@@ -21,7 +21,7 @@ Every command is a target of the `Makefile`; `make` alone lists them. CI runs th
 |---|---|
 | `mise install`, `make setup` | once after cloning; `setup` again when a setting or a package was added |
 | `docker compose up -d --wait` | PostgreSQL on your own computer and in CI. A team's container has no Docker and gets a PostgreSQL beside it: `setup` writes its `DB_*` into `.env`. Do not install Docker there or look for a way around |
-| `make dev` | the screen on port 3000, the server on `SERVER_PORT` and the fake Google on 9000 |
+| `make dev` | the screen on port 3000, the server on `SERVER_PORT` and the fake Google on 9000. Stop it with Ctrl-C, or with a signal to its whole process group: a signal to `make` alone leaves Vite on 3000. Then see that the three ports are free |
 | `make check`, `make test` | both pass before a pull request is opened |
 | `make format` | Ruff and Prettier write the one form of the code |
 | `make openapi` | writes `server/openapi.json` and `web/src/api/` from the routes; run it after changing a route or a schema (`make check` fails when it is old) |
@@ -40,7 +40,7 @@ Python packages are added with `uv add`, packages of the screen with `npm instal
 | Values of settings and secrets | `.env`, untracked | `make setup` makes it; no second `.env.*` file |
 | The list of what `.env` needs | `.env.example` | secrets are marked `[SECRET]` and left empty (test) |
 | Numbers in the product rules | `server/policy.py` | once, with the unit in the name; a duration is a `timedelta`. The screen holds no limit: the server answers which field is wrong |
-| The time now | `server/clock.py` | nobody else calls `datetime.now()` or SQL `now()` (test) |
+| The time now | `server/clock.py` | `clock.now()`; nobody else calls `datetime.now()` or SQL `now()` (test) |
 | Kinds of errors, their status and the shape of an error answer | `server/errors.py` | |
 | Roles and permissions | `server/authorization/permissions.py` | |
 | Games and their outcomes | `games/<id>/game.json` | no game id in `server/` or `web/` (test) |
@@ -62,6 +62,9 @@ Python packages are added with `uv add`, packages of the screen with `npm instal
 - Use the word of the platform or library in use. A word of our own only where it has none.
 - A name says what the thing does or allows.
 - The same thing has the same name in the settings, the code, the documents and the UI.
+- Two things never share a name. A table is `Genre` (`server/db/models.py`); the shape an
+  address answers ends with `Public`, as in the documents of FastAPI: `GenrePublic`. The shape
+  of a request says what it is for: `SeriesCreate`, `SeriesUpdate`.
 - A fixed set of words (role, permission, activity, rating, badge, status) is an enum
   (`StrEnum` in Python), defined once beside what it describes. No bare string stands in its
   place. (test)
@@ -94,7 +97,7 @@ Python packages are added with `uv add`, packages of the screen with `npm instal
 ## Simple first
 These rules come before the rest of the shape.
 - One way to do one thing. Where the framework or a helper here does it (`Depends`,
-  `SessionDep`, `unit_of_work`, `Page`, `AppError`, the fixtures `session` and `client`, the
+  `SessionDep`, `open_session`, `unit_of_work`, `Page`, `AppError`, the fixtures `session` and `client`, the
   functions of `web/src/api/`), nobody writes its inside by hand, and no second helper does
   the same. (test)
 - Write the place of use first, as the sentence you want to read, and then the helper that
@@ -145,6 +148,7 @@ These rules come before the rest of the shape.
   the server answers `fields`, and the form shows each with `setError`.
 - Parts that several screens use stand in `web/src/parts/`; a part for one screen stands
   beside its page. Every control the PRD names carries its `data-testid`.
+- Inside `web/src/` an import starts with `@/`: `@/api`, `@/components`, never `../`.
 - A screen takes every component from one door: `import { Button, Card } from '@/components'`.
   Never from `components/ui/` or `components/wrappers/`. (test)
 - `web/src/components/index.ts` is written by `make ui-add`: one line a component, from the
@@ -177,7 +181,8 @@ These rules come before the rest of the shape.
   in the parameters. (test)
 - A repository is a class made from the session it is given (`GenreRepository(session)`),
   so that the same code runs in a request, inside a unit of work and on a test database.
-  Only a repository asks the database. (test)
+  Only a repository asks the database, and only `server/db/session.py` makes a `Session`:
+  `SessionDep` in an address, `open_session()` outside a request. (test)
 - A migration that is merged is never changed: write the next one.
 - Never print, log or paste the contents of `.env`.
 

@@ -16,7 +16,7 @@ export type ErrorAnswer = {
 /**
  * ErrorCode
  */
-export type ErrorCode = 'invalid_input' | 'login_required' | 'not_allowed' | 'not_found' | 'conflict' | 'unexpected';
+export type ErrorCode = 'invalid_input' | 'login_required' | 'not_allowed' | 'not_found' | 'method_not_allowed' | 'conflict' | 'unexpected';
 
 /**
  * ErrorDetail
@@ -40,9 +40,9 @@ export type ErrorDetail = {
 };
 
 /**
- * Genre
+ * GenrePublic
  */
-export type Genre = {
+export type GenrePublic = {
     /**
      * Id
      */
@@ -54,13 +54,13 @@ export type Genre = {
 };
 
 /**
- * Page[TopGenre]
+ * Page[TopGenrePublic]
  */
-export type PageTopGenre = {
+export type PageTopGenrePublic = {
     /**
      * Items
      */
-    items: Array<TopGenre>;
+    items: Array<TopGenrePublic>;
     /**
      * Nextcursor
      */
@@ -68,9 +68,9 @@ export type PageTopGenre = {
 };
 
 /**
- * TopGenre
+ * TopGenrePublic
  */
-export type TopGenre = {
+export type TopGenrePublic = {
     /**
      * Id
      */
@@ -82,7 +82,7 @@ export type TopGenre = {
     /**
      * Children
      */
-    children: Array<Genre>;
+    children: Array<GenrePublic>;
 };
 
 export type ListGenresData = {
@@ -105,7 +105,7 @@ export type ListGenresResponses = {
     /**
      * Successful Response
      */
-    200: PageTopGenre;
+    200: PageTopGenrePublic;
 };
 
 export type ListGenresResponse = ListGenresResponses[keyof ListGenresResponses];

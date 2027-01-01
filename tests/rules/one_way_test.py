@@ -12,8 +12,13 @@ def without(sources: dict[str, str], *allowed: str) -> dict[str, str]:
 
 
 def test_the_connection_to_the_database_is_made_in_one_place() -> None:
-    found = files_where(without(code(), "server/db/", "conftest.py", "tests/"), r"\bcreate_engine\(|\bsessionmaker\(")
-    expect_none(found, "Take a Session: SessionDep in an address, the session fixture in a test.")
+    found = files_where(
+        without(code(), "server/db/", "conftest.py", "tests/"), r"\bcreate_engine\(|\bsessionmaker\(|\bSession\("
+    )
+    expect_none(
+        found,
+        "Take a Session: SessionDep in an address, open_session() outside a request, the session fixture in a test.",
+    )
 
 
 def test_only_a_repository_asks_the_database() -> None:

@@ -28,6 +28,12 @@ def test_a_screen_calls_the_server_only_through_the_generated_functions() -> Non
     expect_none(files_where(SCREENS, r"\bfetch\s*\(|\bXMLHttpRequest\b|\baxios\b"), "Call a function of web/src/api/.")
 
 
+def test_an_import_inside_the_screen_starts_with_the_alias() -> None:
+    # 파일을 옮겨도 가져오는 줄이 그대로이게 합니다. 옆의 코드를 시험하는 테스트만 ./로 가져옵니다.
+    sources = {file: source for file, source in SCREENS.items() if not is_test(file)}
+    expect_none(files_where(sources, r"""from\s*['"]\.\.?/"""), "Import with @/, as in @/api.")
+
+
 def test_a_component_of_shadcn_is_as_shadcn_made_it() -> None:
     lock = json.loads((COMPONENTS / "ui.lock.json").read_text())
     now = {file.name: sha256(file.read_bytes()).hexdigest() for file in sorted((COMPONENTS / "ui").iterdir())}

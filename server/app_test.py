@@ -45,6 +45,12 @@ def test_every_answer_carries_a_request_id_and_an_unknown_address_answers_in_the
     }
 
 
+def test_a_method_that_an_address_does_not_take_answers_405_and_not_404() -> None:
+    response = client_with_examples().post(f"{API_V1}/genres")
+    assert response.status_code == 405
+    assert response.json()["error"]["code"] == "method_not_allowed"
+
+
 def test_json_is_in_camel_case_in_both_directions() -> None:
     response = client_with_examples().post(f"{API_V1}/notes", json={"seriesTitle": "피자"})
     assert response.json() == {"seriesTitle": "피자"}

@@ -5,7 +5,7 @@
 | `models.py` | 표의 모양의 source of truth. SQLAlchemy로 적습니다 |
 | `migrations/` | `make migration name=<이름>`이 `models.py`에서 만든 파일(Alembic). 손으로 쓰지 않고, merge된 것은 고치지 않습니다 |
 | `engine.py` | PostgreSQL 연결 묶음. 하나만 있습니다(Singleton) |
-| `session.py` | 주소가 데이터베이스를 받는 법: `SessionDep`. 요청 하나에 session 하나입니다 |
+| `session.py` | Session을 만드는 하나뿐인 곳. 주소는 `SessionDep`로 받고(요청 하나에 하나), 요청 밖에서는 `with open_session() as session`으로 엽니다 |
 | `migrate.py` | 아직 적용하지 않은 migration을 적용합니다. 서버가 시작할 때와 테스트가 부릅니다 |
 | `unit_of_work.py` | 여러 저장을 함께 하거나 함께 되돌립니다 |
 
