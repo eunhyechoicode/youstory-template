@@ -1,11 +1,9 @@
 // 주소가 데이터베이스와 저장소를 받는 dependency.
-// 테스트는 overrides로 database만 테스트용으로 바꾸면 됩니다. 저장소는 그 데이터베이스로 만들어집니다.
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
+// 테스트는 database만 테스트용으로 바꾸면 됩니다. 저장소는 그 데이터베이스로 만들어집니다.
 import type { Dep } from '../depends.ts'
 import { type Database, getDatabase } from './pool.ts'
-import type * as schema from './schema.ts'
 
-export const database: Dep<NodePgDatabase<typeof schema>> = () => getDatabase()
+export const database: Dep<Database> = () => getDatabase()
 
 type RepositoryClass<Repository> = new (database: Database) => Repository
 

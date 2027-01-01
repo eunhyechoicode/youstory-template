@@ -212,7 +212,8 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <li>repository는 데이터베이스를 받아 만드는 class입니다: <code>new GenreRepository(database)</code>. 그래서 같은 코드가 평소에도, unit of work 안에서도, 테스트용 데이터베이스에서도 돌아갑니다.</li>
 <li>같은 dependency는 요청마다 한 번만 실행합니다. 테스트는 <code>overrides</code>로 가짜를 넣고 끝나면 비웁니다.</li>
 <li>모든 요청에 똑같이 하는 일은 middleware, 주소마다 다른 것은 dependency입니다. 대상을 봐야 아는 <code>:own</code> 권한은 <code>requirePermission</code>이 아니라 규칙에서 <code>can</code>으로 확인합니다.</li>
-<li>Unit of Work는 dependency로 만들지 않고 규칙 안에서 부릅니다. 그래야 저장이 끝난 다음에 대답합니다.</li></ul>
+<li>Unit of Work는 dependency로 만들지 않고 규칙 안에서 부릅니다. 그래야 저장이 끝난 다음에 대답합니다.</li>
+<li><b>같은 일을 하는 방법은 하나입니다.</b> 시작 저장소에 도우미가 있으면(<code>addRoute</code>, <code>call</code>, <code>repository</code>, <code>prepareTestDatabase</code>, <code>unitOfWork</code>, <code>readInput</code>) 그 속을 손으로 다시 쓰지 않고, 같은 일을 하는 두 번째 도우미도 만들지 않습니다. 쓰는 자리에는 옆의 것과 다른 것만 적습니다. 아직 쓰는 곳이 없는 export, 옵션, 타입은 만들지 않습니다. 자세한 규칙은 <code>AGENTS.md</code>의 "Simple first"에 있습니다.</li></ul>
 <h3>정해진 값은 enum으로</h3>
 <ul><li>권한과 역할처럼 값이 정해진 것은 모두 TypeScript <code>enum</code>으로 만들고, <b>한 종류는 한 파일에만</b> 적습니다. 활동의 종류, 이용 등급, 배지, 홈의 줄의 종류, 놀이 번호의 단계도 같습니다. 그것을 맡은 폴더에 둡니다.</li>
 <li>게임의 이름과 결과는 enum으로 만들지 않습니다. 게임을 더할 때 코드를 고치지 않아야 하므로 <code>game.json</code>이 source of truth입니다. 장르도 운영자가 고치므로 데이터베이스가 source of truth입니다.</li>
@@ -232,7 +233,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <li><b>테마는 두 파일이 정합니다:</b> <code>app/index.css</code>(색, 글꼴, 둥글기)와 <code>app/layout.tsx</code>(어두운 모드). 지금 테마는 tweakcn의 "Supabase"이고 어두운 모드입니다. 글꼴은 컴퓨터에 이미 있는 것을 쓰고, 내려받는 글꼴(웹 폰트)은 쓰지 않습니다. tweakcn에서 받은 것으로 이 둘만 바꾸면 사이트 전체가 바뀌어야 합니다.</li>
 <li>그래서 다른 곳에는 색과 글꼴을 적지 않습니다. <code>bg-primary</code>, <code>text-muted-foreground</code>처럼 테마의 이름만 쓰고, <code>bg-red-500</code>이나 <code>#ff0000</code>은 쓰지 않습니다. 게임 안의 그림은 예외입니다.</li>
 <li>세 팀이 같은 테마를 씁니다. 개발팀은 이 두 테마 파일을 고치지 않습니다. 화면의 배치와 나머지 모양은 자유이고, 예쁜 정도는 채점하지 않습니다.</li>
-<li>화면은 서버를 <code>app/api.ts</code>의 함수로만 부릅니다. 다른 곳에 <code>fetch</code>를 쓰지 않습니다. 화면 폴더의 모양은 <code>app/README.md</code>에 있습니다.</li>
+<li>화면은 서버를 <code>app/api.ts</code>의 <code>call</code>로만 부릅니다: <code>await call(LIST_GENRES)</code>. 다른 곳에 <code>fetch</code>를 쓰지 않습니다. 화면 폴더의 모양은 <code>app/README.md</code>에 있습니다.</li>
 <li>이 규칙들은 <code>tests/rules/</code>가 확인합니다.</li></ul>
 <h3>설정은 한곳에서 읽기</h3>
 <p>바뀔 수 있는 값은 코드 사이에 적지 않고 정해진 파일에서 읽습니다. 종류마다 source of truth가 하나입니다. 아래 파일은 모두 시작 저장소에 있습니다.</p>

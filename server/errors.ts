@@ -1,4 +1,6 @@
-// 오류의 종류와 대답의 모양. 규칙은 AppError를 던지고, middleware가 한곳에서 대답으로 바꿉니다.
+// 오류의 종류와 대답. 규칙은 AppError를 던지고, middleware가 한곳에서 대답으로 바꿉니다.
+import type { ErrorAnswer } from '../contract/errors.ts'
+
 export enum ErrorCode {
   InvalidInput = 'invalid_input',
   LoginRequired = 'login_required',
@@ -29,8 +31,6 @@ export class AppError extends Error {
 /** 모르는 오류는 자세한 내용을 밖으로 보내지 않습니다. 로그에서 요청 번호로 찾습니다. */
 export function toErrorResponse(error: unknown, requestId: string): Response {
   const known = error instanceof AppError ? error : new AppError(ErrorCode.Unexpected, '잠시 뒤에 다시 시도해 주세요.')
-  return Response.json(
-    { error: { code: known.code, message: known.message, requestId } },
-    { status: STATUS[known.code] },
-  )
+  const answer: ErrorAnswer = { error: { code: known.code, message: known.message, requestId } }
+  return Response.json(answer, { status: STATUS[known.code] })
 }

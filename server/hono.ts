@@ -1,7 +1,7 @@
 // 주소 하나를 더하는 곳. FastAPI의 @app.get(...)과 Depends가 하는 일을 합니다.
 import type { OpenAPIHono, RouteConfig } from '@hono/zod-openapi'
 import { type Endpoint, Method } from '../contract/http.ts'
-import { type Context, type Dep, route, type Values } from './depends.ts'
+import { type Context, type Dep, resolve, type Values } from './depends.ts'
 
 /** middleware가 요청마다 넣어 두는 값. */
 export type AppEnv = { Variables: { requestId: string } }
@@ -37,10 +37,10 @@ export function addRoute<Answer, D extends Record<string, Dep<unknown>>>(
     summary,
     responses: { [status]: { description: summary, content: { 'application/json': { schema: endpoint.answer } } } },
   })
-  const handle = route(dependencies, async (values, context) => {
+  // OpenAPI는 /series/{id}로, Hono는 /series/:id로 적습니다.
+  app.on(method, path.replaceAll(/\{(\w+)\}/g, ':$1'), async ({ req }) => {
+    const { values, context } = await resolve(dependencies, req.raw, req.param())
     const value = endpoint.answer.parse(await answer(values, context))
     return status === NO_CONTENT ? new Response(null, { status }) : Response.json(value, { status })
   })
-  // OpenAPI는 /series/{id}로, Hono는 /series/:id로 적습니다.
-  app.on(method, path.replaceAll(/\{(\w+)\}/g, ':$1'), (context) => handle(context.req.raw, context.req.param()))
 }

@@ -17,7 +17,7 @@ app/
 ```
 
 **규칙**
-- 화면은 `server/`의 코드를 가져오지 않습니다. 데이터는 `api.ts`의 함수로만 읽고 씁니다. 다른 파일에는 `fetch`를 쓰지 않습니다. 본보기는 `api.ts`의 `listGenres`입니다. 주소와 방법(GET, POST)은 글자로 적지 않고 `contract/`의 endpoint를 넘깁니다.
+- 화면은 `server/`의 코드를 가져오지 않습니다. 데이터는 `api.ts`의 `call`로만 읽고 씁니다: `await call(LIST_GENRES)`. 다른 파일에는 `fetch`를 쓰지 않습니다. 본보기는 `api.ts`의 `listGenres`입니다. 주소와 방법(GET, POST)은 글자로 적지 않고 `contract/`의 endpoint를 넘깁니다.
 - 대답의 타입은 `contract/`에서 가져옵니다. `api.ts`가 서버의 대답을 그 모양으로 확인합니다.
 - 부품은 `import { Button } from '@/components'`로만 가져옵니다. 부품에 `className`을 주지 않습니다.
 - 화면은 서버에서 그립니다. 브라우저가 꼭 필요한 파일(상태, 클릭, 재생, 게임 칸)만 `'use client'`로 시작하고, 첫 주석에 이유를 적습니다.

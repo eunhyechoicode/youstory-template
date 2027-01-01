@@ -4,7 +4,7 @@
 |---|---|
 | `schema.ts` | 표의 모양의 source of truth. Drizzle로 적습니다 |
 | `migrations/` | `npm run db:generate`가 `schema.ts`에서 만든 SQL 파일. 손으로 쓰지 않고, merge된 것은 고치지 않습니다 |
-| `pool.ts` | PostgreSQL 연결 묶음. 하나만 있습니다(Singleton) |
+| `pool.ts` | PostgreSQL 연결 묶음. 하나만 있습니다(Singleton). 데이터베이스의 타입 `Database`도 여기에 한 번만 있습니다 |
 | `migrate.ts` | 아직 적용하지 않은 migration을 적용합니다. 서버가 시작할 때와 테스트가 부릅니다 |
 | `dependencies.ts` | 주소가 저장소를 받는 법: `repository(GenreRepository)`. 테스트는 `database`만 테스트용으로 바꿉니다 |
 | `unit-of-work.ts` | 여러 저장을 함께 하거나 함께 되돌립니다 |
@@ -18,4 +18,4 @@
 
 **누가 쓰나**: `repository.ts`만 데이터베이스를 읽고 씁니다. 규칙(`rules.ts`)과 주소(`routes.ts`)는 Drizzle을 가져오지 않습니다.
 
-접속 정보는 설정 `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASSWORD`입니다. 테스트는 실행할 때마다 자기 데이터베이스를 새로 만들고 끝나면 지웁니다.
+접속 정보는 설정 `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASSWORD`입니다. 테스트는 실행할 때마다 자기 데이터베이스를 새로 만들고 끝나면 지웁니다. 테스트 파일의 맨 위에 `const database = prepareTestDatabase()` 한 줄만 적습니다.

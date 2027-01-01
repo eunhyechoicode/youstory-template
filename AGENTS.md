@@ -84,6 +84,25 @@ The versions in `package.json` are fixed: do not change them.
 - What must never be wrong is also a constraint of the database (unique, not null, check), not
   only a rule in the code.
 
+## Simple first
+These rules come before the rest of the shape: most of what had to be rewritten in the starter
+broke one of them.
+- One way to do one thing. Where a helper exists (`addRoute`, `call`, `repository`,
+  `prepareTestDatabase`, `unitOfWork`, `readInput`), nobody writes its inside by hand, and no
+  second helper does the same. (test)
+- Write the place of use first, as the sentence you want to read, and then the helper that
+  makes it true. At the place of use stands only what differs from its neighbours; what every
+  address, test or screen would repeat belongs to the helper. If adding the second one would
+  mean copying lines of the first, move those lines before you add it.
+- Count what a reader must know to add one more address, table, screen or test: names, files
+  and steps. The change with the lower count wins. An address is measured against FastAPI:
+  one decorator, its `Depends`, and a function that returns a value.
+- A type or a value of a library gets one name in one file (`Database` in `server/db/pool.ts`);
+  the rest of the code uses that name and never the library's long form. (test)
+- Nothing before its first use: no export, parameter, option, wrapper function or type that no
+  code here uses yet. An `index.ts` gives out only what another folder takes. (test)
+- A schema in `contract/` is used by both sides, or it is not there.
+
 ## Shape of the code
 - Folders in `server/` follow concepts. One question decides where a file stands: what role
   has it? `rules.ts` decides, `repository.ts` reads and writes the database with Drizzle, `routes.ts`
@@ -110,7 +129,7 @@ The versions in `package.json` are fixed: do not change them.
 - Libraries: Tailwind CSS and shadcn/ui. Read `components/README.md` and `app/README.md`.
 - A screen is a server component. A file starts with `'use client'` only when it needs the
   browser (state, events, the player, the game frame), and its first comment says why.
-- A screen calls the server only through the functions of `app/api.ts`, which checks every
+- A screen calls the server only with `call(ENDPOINT)` of `app/api.ts`, which checks every
   answer with the schema of `contract/`. No `fetch` elsewhere in `app/`. (test)
 - Parts that only screens use stand in `app/_components/`; a part for one screen stands beside
   its `page.tsx`. Every control the PRD names carries its `data-testid`.
