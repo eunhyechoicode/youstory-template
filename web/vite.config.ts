@@ -1,4 +1,4 @@
-// Vite의 설정. 화면은 포트 3000에서 열리고, 서버로 가는 요청은 FastAPI로 넘깁니다.
+// Vite의 설정. 화면의 포트는 Makefile이 넘기고(WEB_PORT), 서버로 가는 요청은 FastAPI로 넘깁니다.
 // 그래서 브라우저가 보기에는 화면과 서버가 같은 사이트이고, 로그인 쿠키가 그대로 갑니다.
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
@@ -17,7 +17,6 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     server: {
-      port: 3000,
       strictPort: true,
       proxy: Object.fromEntries(SERVER_PATHS.map((path) => [path, server])),
     },

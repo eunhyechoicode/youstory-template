@@ -8,6 +8,7 @@ from pathlib import Path
 from tests.helpers.repository import SOURCES, code, expect_none, files_where, is_test
 
 COMPONENTS = Path("web/src/components")
+UPLOAD_FILE = "web/src/upload-file.ts"
 SCREENS = {file: source for file, source in code("web/src").items() if not file.startswith("web/src/components/")}
 WRAPPERS = code("web/src/components/wrappers")
 # 테마를 아는 파일. 색과 모드는 여기에만 있습니다.
@@ -25,7 +26,9 @@ PALETTE = (
 
 
 def test_a_screen_calls_the_server_only_through_the_generated_functions() -> None:
-    expect_none(files_where(SCREENS, r"\bfetch\s*\(|\bXMLHttpRequest\b|\baxios\b"), "Call a function of web/src/api/.")
+    # 파일을 올릴 때만은 진행률을 보여 줘야 해서 XMLHttpRequest를 씁니다. 그 한 파일만 예외입니다.
+    sources = {file: source for file, source in SCREENS.items() if file != UPLOAD_FILE}
+    expect_none(files_where(sources, r"\bfetch\s*\(|\bXMLHttpRequest\b|\baxios\b"), "Call a function of web/src/api/.")
 
 
 def test_an_import_inside_the_screen_starts_with_the_alias() -> None:

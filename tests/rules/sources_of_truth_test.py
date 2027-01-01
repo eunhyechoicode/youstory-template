@@ -51,6 +51,8 @@ def test_no_game_id_in_the_server_or_the_screens() -> None:
 
 def test_an_address_of_the_api_is_written_once_in_the_server() -> None:
     # 화면은 주소를 적지 않습니다. make openapi가 만든 web/src/api/의 함수를 부릅니다.
-    sources = {file: source for file, source in NOT_TESTS.items() if file != "server/app.py"}
+    # 화면에서 주소를 적는 곳은 파일을 올리는 한 파일뿐입니다.
+    written = ("server/app.py", "web/src/upload-file.ts")
+    sources = {file: source for file, source in NOT_TESTS.items() if file not in written}
     found = [file for file, source in sources.items() if any("/api/" in literal for literal in literals_of(source))]
     expect_none(found, "In the server use API_V1 of app.py; in a screen call a function of web/src/api/.")

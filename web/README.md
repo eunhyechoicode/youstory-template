@@ -36,6 +36,7 @@ export function HomePage() {
 
 ## 규칙
 - 서버는 `src/api/`의 함수로만 부릅니다: `await listGenres()`. 주소(`/api/v1/...`)와 `fetch`를 손으로 적지 않습니다. 서버의 주소가 바뀌면 `make openapi`를 다시 실행합니다.
+- 예외는 파일 올리기입니다. 진행률을 보여 주려면 `XMLHttpRequest`가 필요해서 `src/upload-file.ts` 한 파일에서만 씁니다.
 - 읽기는 `loader`에서 합니다. 서버가 오류로 답하면 `error-page.tsx`가 오류의 말과 요청 번호를 보여 줍니다.
 - 입력 칸은 react-hook-form으로 만듭니다. 길이 같은 제한은 화면에 적지 않습니다. 서버가 틀린 칸을 `fields`로 알려 주면 `setError`로 그 칸 아래에 보여 줍니다. 그래야 숫자가 `server/policy.py` 한곳에만 있습니다.
 - 가져올 때는 `@/`로 시작합니다: `@/api`, `@/components`. `../`는 쓰지 않습니다.

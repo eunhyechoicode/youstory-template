@@ -4,6 +4,9 @@
 .DEFAULT_GOAL := help
 
 # Python의 버전은 .tool-versions 한곳에 있습니다. uv가 그 버전을 쓰고, 없으면 받습니다.
+# 화면이 열리는 포트. 두 사람이 함께 켤 때만 바꿉니다: make dev WEB_PORT=3100
+WEB_PORT ?= 3000
+
 export UV_PYTHON := $(shell awk '$$1 == "python" { print $$2 }' .tool-versions)
 
 help: ## 명령의 목록
@@ -24,7 +27,7 @@ dev-google:
 	uv run python -m fake_google
 
 dev-web:
-	npm run dev --prefix web
+	npm run dev --prefix web -- --port $(WEB_PORT)
 
 format: ## 코드의 모양을 하나로 맞춤
 	uv run ruff format .

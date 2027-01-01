@@ -21,7 +21,7 @@ Every command is a target of the `Makefile`; `make` alone lists them. CI runs th
 |---|---|
 | `mise install`, `make setup` | once after cloning; `setup` again when a setting or a package was added |
 | `docker compose up -d --wait` | PostgreSQL on your own computer and in CI. A team's container has no Docker and gets a PostgreSQL beside it: `setup` writes its `DB_*` into `.env`. Do not install Docker there or look for a way around |
-| `make dev` | the screen on port 3000, the server on `SERVER_PORT` and the fake Google on 9000. Stop it with Ctrl-C, or with a signal to its whole process group: a signal to `make` alone leaves Vite on 3000. Then see that the three ports are free |
+| `make dev` | the screen on port 3000 (`make dev WEB_PORT=3100` for another), the server on `SERVER_PORT` and the fake Google on 9000. Stop it with Ctrl-C, or with a signal to its whole process group: a signal to `make` alone leaves Vite on 3000. Then see that the three ports are free |
 | `make check`, `make test` | both pass before a pull request is opened |
 | `make format` | Ruff and Prettier write the one form of the code |
 | `make openapi` | writes `server/openapi.json` and `web/src/api/` from the routes; run it after changing a route or a schema (`make check` fails when it is old) |
@@ -80,7 +80,9 @@ Python packages are added with `uv add`, packages of the screen with `npm instal
 ## The server's addresses and the database
 - An address is written once, as a function in `routes.py`. Its name is the name the screen
   calls: `list_genres` becomes `listGenres()` in `web/src/api/`. The prefix `/api/v1` stands
-  once, in `server/app.py`. The screen types no address and no `fetch`. (test)
+  once, in `server/app.py`. The screen types no address and no `fetch`. (test) The one exception is
+  `web/src/upload-file.ts`: it sends a file with `XMLHttpRequest`, because only that shows the
+  progress of an upload.
 - An address names things in the plural and in kebab-case: `/api/v1/series/{id}/episodes`. An
   action that is no plain change is a verb at the end: `POST /api/v1/series/{id}/hide`.
 - JSON is in camelCase: a schema extends `ApiModel` of `server/api_model.py`. A time is ISO 8601
