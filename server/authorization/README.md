@@ -14,7 +14,7 @@
 
 사람에게 권한을 바로 주지 않습니다. 이 방식을 RBAC(role-based access control)이라고 합니다.
 
-**역할과 권한의 source of truth는 [`permissions.ts`](permissions.ts) 하나입니다.** 아래 표는 설명이고, 다르면 파일이 맞습니다.
+**역할과 권한의 source of truth는 [`permissions.py`](permissions.py) 하나입니다.** 아래 표는 설명이고, 다르면 파일이 맞습니다.
 
 ## permission: enum `Permission`
 
@@ -45,23 +45,23 @@
 
 역할은 겹쳐서 가집니다. 운영자는 손님 + 회원 + 운영자입니다. 가진 역할의 권한을 모두 더한 것이 그 사람의 권한이고, 어디에도 없는 일은 안 됩니다.
 
-## 확인하는 법: `rules.ts`
+## 확인하는 법: `rules.py`
 
 `can(사람, permission, 대상)` 함수 하나가 답합니다. `:own`이면 대상을 만든 사람인지도 봅니다.
 
 **역할 이름을 묻지 않고 권한을 묻습니다.**
 
-```ts
-if (user.role === "operator") // 쓰지 않음: 역할이 늘 때마다 모두 고쳐야 함
-if (can(user, "series:hide", series)) // 쓰지 않음: 글자로 쓰면 타입 검사가 실패함
-if (can(user, Permission.SeriesHide, series)) // 이렇게 씀
+```python
+if user.role == "operator":  # 쓰지 않음: 역할이 늘 때마다 모두 고쳐야 함
+if can(user, "series:hide", series):  # 쓰지 않음: 글자로 쓰면 타입 검사와 규칙 테스트가 실패함
+if can(user, Permission.SERIES_HIDE, series):  # 이렇게 씀
 ```
 
-주소에서는 `requirePermission(Permission.SeriesHide)`로 받습니다. 대상을 봐야 아는 `:own` 권한은 규칙에서 `can`으로 확인합니다.
+주소에서는 `Depends(require_permission(Permission.SERIES_HIDE))`로 받습니다. 대상을 봐야 아는 `:own` 권한은 규칙에서 `can`으로 확인합니다.
 
 ## 늘리는 법
 
-- **역할을 늘릴 때:** `permissions.ts`의 `Role`에 이름을 더하고, `ROLE_PERMISSIONS`에 담을 권한을 적습니다. 예를 들어 작품만 살피는 심사자는 `[Role.Reviewer]: [Permission.SeriesViewHidden, Permission.SeriesHide]`입니다. 빠뜨리면 타입 검사가 알려 줍니다. 다른 규칙과 화면의 코드는 고치지 않습니다.
+- **역할을 늘릴 때:** `permissions.py`의 `Role`에 이름을 더하고, `ROLE_PERMISSIONS`에 담을 권한을 적습니다. 예를 들어 작품만 살피는 심사자는 `Role.REVIEWER: frozenset({Permission.SERIES_VIEW_HIDDEN, Permission.SERIES_HIDE})`입니다. 빠뜨리면 `permissions_test.py`가 알려 줍니다. 다른 규칙과 화면의 코드는 고치지 않습니다.
 - **권한을 늘릴 때:** 같은 파일의 `Permission`에 이름을 더하고, 줄 역할에 넣고, 그 일을 하는 곳에서 `can`을 부릅니다.
 
 ## 저장하는 것

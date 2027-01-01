@@ -4,77 +4,31 @@
     "title": "YouStory",
     "version": "1.0.0"
   },
-  "components": {
-    "schemas": {
-      "GenreList": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TopGenre"
-            }
-          },
-          "nextCursor": {
-            "type": "null"
-          }
-        },
-        "required": [
-          "items",
-          "nextCursor"
-        ]
-      },
-      "TopGenre": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Genre"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "children": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/Genre"
-                }
-              }
-            },
-            "required": [
-              "children"
-            ]
-          }
-        ]
-      },
-      "Genre": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ]
-      }
-    },
-    "parameters": {}
-  },
   "paths": {
     "/api/v1/genres": {
       "get": {
+        "tags": [
+          "taxonomy"
+        ],
         "summary": "큰 장르와 그 아래의 세부 장르",
+        "operationId": "list_genres",
         "responses": {
           "200": {
-            "description": "큰 장르와 그 아래의 세부 장르",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GenreList"
+                  "$ref": "#/components/schemas/Page_TopGenre_"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
                 }
               }
             }
@@ -83,5 +37,137 @@
       }
     }
   },
-  "webhooks": {}
+  "components": {
+    "schemas": {
+      "ErrorAnswer": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorAnswer",
+        "description": "모든 오류의 대답. 화면은 이 모양 하나만 읽습니다."
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "invalid_input",
+          "login_required",
+          "not_allowed",
+          "not_found",
+          "conflict",
+          "unexpected"
+        ],
+        "title": "ErrorCode"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "requestId": {
+            "type": "string",
+            "title": "Requestid"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId",
+          "fields"
+        ],
+        "title": "ErrorDetail"
+      },
+      "Genre": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Genre"
+      },
+      "Page_TopGenre_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TopGenre"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "Page[TopGenre]"
+      },
+      "TopGenre": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/Genre"
+            },
+            "type": "array",
+            "title": "Children"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "children"
+        ],
+        "title": "TopGenre"
+      }
+    }
+  }
 }

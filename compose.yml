@@ -1,4 +1,4 @@
-# 개발용 PostgreSQL: npm run setup && docker compose up -d --wait
+# 개발용 PostgreSQL: make setup && docker compose up -d --wait
 # 팀 컨테이너처럼 Docker가 없는 곳에서는 PostgreSQL이 옆에 켜져 있고, 어디인지는 DB_*가 알려 줍니다.
 # 이름, 사용자, 비밀번호는 서버가 읽는 것과 같은 .env에서 옵니다.
 services:
@@ -6,11 +6,11 @@ services:
     image: postgres:18.7
     container_name: youstory-db-container
     environment:
-      POSTGRES_USER: ${DB_USER:?run npm run setup first}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?run npm run setup first}
-      POSTGRES_DB: ${DB_NAME:?run npm run setup first}
+      POSTGRES_USER: ${DB_USER:?run make setup first}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run make setup first}
+      POSTGRES_DB: ${DB_NAME:?run make setup first}
     # 이 컴퓨터에서만 접속할 수 있습니다.
-    ports: ['127.0.0.1:${DB_PORT:?run npm run setup first}:5432']
+    ports: ['127.0.0.1:${DB_PORT:?run make setup first}:5432']
     volumes: ['db:/var/lib/postgresql']
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']

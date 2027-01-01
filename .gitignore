@@ -8,9 +8,12 @@ client_secret*.json
 
 # 만들어지는 것
 node_modules/
-.next/
+/web/dist/
 /data/
-next-env.d.ts
-*.tsbuildinfo
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
 test-results/
 playwright-report/

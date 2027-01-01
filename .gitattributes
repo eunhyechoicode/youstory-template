@@ -1,0 +1,5 @@
+# 만들어지는 파일. GitHub가 변경 화면에서 접어 둡니다.
+web/src/api/** linguist-generated
+web/package-lock.json linguist-generated
+uv.lock linguist-generated
+server/openapi.json linguist-generated

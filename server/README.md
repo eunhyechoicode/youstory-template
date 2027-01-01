@@ -1,6 +1,6 @@
 # server
 
-폴더 이름이 곧 개념입니다. 궁금한 개념의 폴더를 열고 `README.md`, `rules.ts` 순서로 읽으면 됩니다.
+FastAPI로 만든 서버입니다. 폴더 이름이 곧 개념입니다. 궁금한 개념의 폴더를 열고 `README.md`, `rules.py` 순서로 읽으면 됩니다.
 
 | 읽는 순서 | 폴더 | 답하는 질문 |
 |---|---|---|
@@ -15,9 +15,16 @@
 
 개념을 받쳐 주는 폴더: [`catalog/`](catalog/README.md)(시리즈와 회차), [`games/`](games/README.md)(영상 사이의 게임과 결과에 따른 다음 영상), [`middleware/`](middleware/README.md)(모든 요청이 지나는 길), [`db/`](db/README.md)(PostgreSQL 연결, 표의 모양, migration).
 
-설정과 secrets는 [`config.ts`](config.ts)에서만 읽고, 규칙에 나오는 숫자는 [`policy.ts`](policy.ts)에만 적습니다. 지금 시각은 [`clock.ts`](clock.ts)에서만 묻고, 오류의 종류는 [`errors.ts`](errors.ts)에, 오류 대답의 모양은 [`../contract/errors.ts`](../contract/errors.ts)에 있습니다.
+## 한 가지는 한곳에
 
-역할과 권한은 [`authorization/permissions.ts`](authorization/permissions.ts) 한 파일에만 적습니다. 주소가 필요한 것을 받는 방법은 [`depends.ts`](depends.ts)에 있고, 주소는 [`hono.ts`](hono.ts)의 `addRoute`로 더합니다.
+| 무엇 | 어디 |
+|---|---|
+| 설정과 secrets | [`config.py`](config.py). 여기서만 읽습니다 |
+| 규칙에 나오는 숫자 | [`policy.py`](policy.py) |
+| 지금 시각 | [`clock.py`](clock.py) |
+| 오류의 종류와 오류 대답의 모양 | [`errors.py`](errors.py) |
+| 역할과 권한 | [`authorization/permissions.py`](authorization/permissions.py) |
+| 대답의 공통 모양 (camelCase, 목록) | [`api_model.py`](api_model.py) |
 
 ## 본보기: `taxonomy/`
 
@@ -25,30 +32,39 @@
 
 ```
 GET /api/v1/genres
-  → app.ts (모든 주소가 모이는 곳)  → middleware/request-id.ts
-  → taxonomy/routes.ts (주소)       → taxonomy/repository.ts (데이터베이스)
-  → taxonomy/rules.ts (규칙)        → 대답 (contract/genres.ts의 모양)
+  → app.py (모든 주소가 모이는 곳)  → middleware/request_id.py
+  → taxonomy/routes.py (주소)       → taxonomy/repository.py (데이터베이스)
+  → taxonomy/rules.py (규칙)        → 대답 (taxonomy/schemas.py의 모양)
+```
+
+주소 하나는 이렇게 생겼습니다. 필요한 것을 `Depends`로 적고, 대답할 값을 돌려줍니다.
+
+```python
+@router.get("", summary="큰 장르와 그 아래의 세부 장르")
+def list_genres(genres: Annotated[GenreRepository, Depends()]) -> Page[schemas.TopGenre]:
+    return Page(items=to_genre_tree(genres.find_all()), next_cursor=None)
 ```
 
 | 파일 | 하는 일 |
 |---|---|
-| [`app.ts`](app.ts) | Hono 앱 하나. middleware의 순서와 폴더마다의 주소를 여기서 더함 |
-| [`hono.ts`](hono.ts) | `addRoute`: 주소 하나를 앱과 `openapi.json`에 함께 더함 |
-| [`input.ts`](input.ts) | `readInput`: 요청에서 온 값을 `contract/`의 모양으로 확인 |
-| [`start.ts`](start.ts) | 서버가 시작할 때 한 번 하는 일 (표 만들기, 처음 장르) |
-| [`../contract/`](../contract) | 요청과 대답의 모양. 서버와 화면이 함께 씀 |
+| [`app.py`](app.py) | FastAPI 앱 하나. middleware의 순서와 폴더마다의 주소를 여기서 더함 |
+| [`start.py`](start.py) | 서버가 시작할 때 한 번 하는 일 (표 만들기, 처음 장르) |
+| [`__main__.py`](__main__.py) | `python -m server`로 서버를 켬 |
+| `openapi.json` | `make openapi`가 만든 주소의 목록. 화면이 부르는 함수가 여기서 만들어짐 |
 
 ## 폴더 안의 파일
 
 | 파일 | 하는 일 |
 |---|---|
 | `README.md` | 개념, 규칙, 예. 코드를 몰라도 읽을 수 있게 |
-| `rules.ts` | 규칙만. 데이터베이스와 HTTP를 모름 |
-| `rules.test.ts` | 규칙의 예. README의 예가 모두 들어 있음 |
-| `repository.ts` | Drizzle로 데이터베이스를 읽고 쓰는 곳. 여기뿐 |
-| `routes.ts` | 주소를 받아 rules와 repository를 부름 |
+| `rules.py` | 규칙만. 데이터베이스와 HTTP를 모름 |
+| `schemas.py` | 요청과 대답의 모양 (Pydantic) |
+| `repository.py` | SQLAlchemy로 데이터베이스를 읽고 쓰는 곳. 여기뿐 |
+| `routes.py` | 주소를 받아 rules와 repository를 부름 |
+| `__init__.py` | 다른 폴더에 내놓는 것 |
+| `rules_test.py` 등 | 테스트는 코드 옆에 같은 이름으로 |
 
-필요 없는 파일은 만들지 않습니다. 다른 폴더의 것을 쓸 때는 그 폴더의 `index.ts`가 내놓은 것만 씁니다.
+필요 없는 파일은 만들지 않습니다. 다른 폴더의 것을 쓸 때는 그 폴더의 `__init__.py`가 내놓은 것만 씁니다.
 
 어느 곳에 어떤 design pattern을 썼는지는 [`PATTERNS.md`](PATTERNS.md)에 있습니다.
 

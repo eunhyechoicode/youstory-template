@@ -40,4 +40,4 @@
 | 준 | 42 (미나보다 늦게) | 2 |
 | 손님 | 건너뜀 | 없음 |
 
-**design pattern:** Strategy. 순서를 매기는 방법을 바꿔 끼울 수 있습니다. 지금 방법은 `viewsInLast7Days` 하나입니다. [`PATTERNS.md`](../PATTERNS.md)
+**design pattern:** Strategy. 순서를 매기는 방법을 바꿔 끼울 수 있습니다. 지금 방법은 `views_in_last_7_days` 하나입니다. [`PATTERNS.md`](../PATTERNS.md)

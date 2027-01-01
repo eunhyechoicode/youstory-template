@@ -1,0 +1,11 @@
+# 우리가 쓰지 않은 파일은 모양을 바꾸지 않습니다.
+dist/
+src/components/ui/
+src/components/index.ts
+src/components/ui.lock.json
+src/api/
+src/index.css
+src/lib/utils.ts
+components.json
+package-lock.json
+*.md

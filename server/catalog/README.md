@@ -16,6 +16,6 @@
 
 **누가 볼 수 있나**는 여기서 정하지 않고 [`authorization/`](../authorization/README.md)의 `can`에 묻습니다.
 
-**파일**: `video-storage.ts`가 디스크를 `save`, `open`, `remove` 세 가지로 감쌉니다(Adapter). 나머지 코드는 파일이 어디에 있는지 모릅니다. 폴더의 자리는 설정 `DATA_DIR`입니다.
+**파일**: `video_storage.py`가 디스크를 `save`, `open`, `remove` 세 가지로 감쌉니다(Adapter). 나머지 코드는 파일이 어디에 있는지 모릅니다. 폴더의 자리는 설정 `DATA_DIR`입니다.
 
 **예:** 미나가 시리즈를 만들면 비공개입니다. 회차를 하나 올린 뒤에야 공개 단추가 눌립니다. 공개 중에는 마지막 회차를 지울 수 없습니다.

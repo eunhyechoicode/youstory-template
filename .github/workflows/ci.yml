@@ -14,11 +14,7 @@ jobs:
           fetch-depth: 0 # gitleaks가 지난 commit까지 봅니다
       - uses: jdx/mise-action@v5 # .tool-versions의 버전을 설치합니다
       - run: gitleaks git --redact --no-banner
-      - run: npm ci
-      - run: npm run setup
+      - run: make setup
       - run: docker compose up -d --wait
-      - run: npm run format:check
-      - run: npm run build
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
+      - run: make check
+      - run: make test

@@ -28,12 +28,13 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| [`rules.ts`](rules.ts) | 한 줄씩 저장된 장르를 나무로 묶음. 데이터베이스를 모름 |
-| [`repository.ts`](repository.ts) | 장르를 읽고 씀. Drizzle은 여기에만 |
-| [`routes.ts`](routes.ts) | 장르 목록의 주소. 방법과 주소는 [`contract/genres.ts`](../../contract/genres.ts)의 `LIST_GENRES`에 한 번만 적혀 있음 |
-| [`first-genres.ts`](first-genres.ts) | 빈 데이터베이스에 처음 장르를 넣음 |
-| [`index.ts`](index.ts) | 다른 폴더에 내놓는 것 |
+| [`rules.py`](rules.py) | 한 줄씩 저장된 장르를 나무로 묶음. 데이터베이스를 모름 |
+| [`schemas.py`](schemas.py) | 대답의 모양 |
+| [`repository.py`](repository.py) | 장르를 읽고 씀. SQL은 여기에만 |
+| [`routes.py`](routes.py) | 장르 목록의 주소. 함수 이름 `list_genres`가 화면에서 부르는 `listGenres()`가 됨 |
+| [`first_genres.py`](first_genres.py) | 빈 데이터베이스에 처음 장르를 넣음 |
+| [`__init__.py`](__init__.py) | 다른 폴더에 내놓는 것 |
 
-테스트도 세 가지입니다. `rules.test.ts`는 데이터베이스 없이, `repository.test.ts`와 `routes.test.ts`는 테스트용 데이터베이스를 새로 만들어서 확인합니다.
+테스트도 세 가지입니다. `rules_test.py`는 데이터베이스 없이, `repository_test.py`는 `session`을, `routes_test.py`는 `client`를 받아 테스트용 데이터베이스에서 확인합니다.
 
 이름 바꾸기, 더하기, 합치기와 운영자 화면은 아직 없습니다. 개발팀이 같은 모양으로 더합니다.

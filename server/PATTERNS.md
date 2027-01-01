@@ -4,36 +4,36 @@ pattern은 자주 만나는 문제를 푸는 이름 있는 방법입니다. **�
 
 | pattern | 푸는 문제 | 쓰는 곳 |
 |---|---|---|
-| Singleton | 하나만 있어야 한다 | `config.ts`, `db/pool.ts`, `clock.ts` |
-| Factory | 만드는 방법을 한곳에 모은다 | `games/create-game.ts` |
-| Adapter | 모양이 다른 것을 우리가 쓰는 모양으로 바꾼다 | `catalog/video-storage.ts`, `app/`의 게임 칸 |
-| Registry | 만들어 둔 것을 이름으로 찾는다 | `games/registry.ts` |
-| State | 지금 단계에 따라 할 수 있는 일이 다르다 | `app/`의 재생 화면, `games/`의 놀이 번호 |
+| Singleton | 하나만 있어야 한다 | `config.py`, `db/engine.py`, `clock.py` |
+| Factory | 만드는 방법을 한곳에 모은다 | `games/create_game.py` |
+| Adapter | 모양이 다른 것을 우리가 쓰는 모양으로 바꾼다 | `catalog/video_storage.py`, `web/`의 게임 칸 |
+| Registry | 만들어 둔 것을 이름으로 찾는다 | `games/registry.py` |
+| State | 지금 단계에 따라 할 수 있는 일이 다르다 | `web/`의 재생 화면, `games/`의 놀이 번호 |
 | Strategy | 같은 일을 하는 방법을 바꿔 끼운다 | `badges/`, `placement/`, `ranking/` |
-| Repository | 규칙이 SQL을 몰라야 한다 | 폴더마다 `repository.ts` |
-| Unit of Work | 여러 저장이 함께 되거나 함께 안 되어야 한다 | `db/unit-of-work.ts` |
+| Repository | 규칙이 SQL을 몰라야 한다 | 폴더마다 `repository.py` |
+| Unit of Work | 여러 저장이 함께 되거나 함께 안 되어야 한다 | `db/unit_of_work.py` |
 | Null Object | "없음"을 따로 다루지 않는다 | `authorization/`의 손님 |
-| Dependency Injection | 필요한 것을 직접 만들지 않고 받는다 | `depends.ts`, `hono.ts`의 `addRoute`, 폴더마다 `routes.ts` |
+| Dependency Injection | 필요한 것을 직접 만들지 않고 받는다 | FastAPI의 `Depends`, 폴더마다 `routes.py` |
 | Chain of Responsibility | 요청이 여러 단계를 차례로 지난다 | `middleware/` |
 
 ## Singleton: 하나만
 
-데이터베이스 연결 묶음(pool)이 여러 개면 연결이 모자라게 됩니다. 그래서 `getPool()`은 언제나 같은 것을 돌려줍니다. 설정도 시작할 때 한 번만 읽습니다. 개발 중에 Next.js가 파일을 다시 읽어도 pool은 하나여야 합니다.
+데이터베이스 연결 묶음(engine)이 여러 개면 연결이 모자라게 됩니다. 그래서 `get_engine()`은 언제나 같은 것을 돌려줍니다. 설정도 `get_settings()`가 시작할 때 한 번만 읽습니다. 둘 다 `@lru_cache`로 만듭니다: 처음 부를 때 만들고, 다음부터는 만들어 둔 것을 돌려줍니다.
 
-지금 시각(`clock.ts`)도 하나입니다. 테스트가 시각을 바꾸면 서버 전체가 같은 시각을 봐야 합니다.
+지금 시각(`clock.py`)도 하나입니다. 테스트가 시각을 바꾸면 서버 전체가 같은 시각을 봐야 합니다.
 
 **이 세 곳에만** 씁니다. 어디서나 바꿀 수 있는 것이 늘어나면 테스트끼리 서로 영향을 주기 때문입니다.
 
 ## Factory: 만드는 곳을 한곳에
 
-`createGame(폴더)`가 `game.json`을 읽고 검사해서, 어느 게임이든 똑같은 모양의 `Game`을 만듭니다. 나머지 코드는 게임이 어떻게 만들어졌는지 모릅니다.
+`create_game(폴더)`가 `game.json`을 읽고 검사해서, 어느 게임이든 똑같은 모양의 `Game`을 만듭니다. 나머지 코드는 게임이 어떻게 만들어졌는지 모릅니다.
 
-`if (id === "runner")`처럼 이름으로 나누지 않습니다. 그러면 게임을 더할 때마다 Factory를 고쳐야 합니다.
+`if id == "runner"`처럼 이름으로 나누지 않습니다. 그러면 게임을 더할 때마다 Factory를 고쳐야 합니다.
 
 ## Adapter: 모양 바꾸기
 
 - **영상 저장소:** 우리 코드는 `save`, `open`, `remove`만 부릅니다. 지금은 `LocalVideoStorage`가 이것을 디스크의 파일로 바꿉니다. 나중에 클라우드에 저장하려면 Adapter를 하나 더 만듭니다.
-- **게임 칸:** 게임은 `postMessage`로 말합니다. `app/`의 Adapter가 이것을 `onReady`, `onResult(outcome, score)`로 바꿉니다. 재생 화면은 메시지의 모양을 모릅니다.
+- **게임 칸:** 게임은 `postMessage`로 말합니다. `web/`의 Adapter가 이것을 `onReady`, `onResult(outcome, score)`로 바꿉니다. 재생 화면은 메시지의 모양을 모릅니다.
 
 ## Registry: 이름으로 찾기
 
@@ -60,28 +60,27 @@ pattern은 자주 만나는 문제를 푸는 이름 있는 방법입니다. **�
 - **배지:** 신작, 인기, 게임은 모두 "이 작품에 붙나?"라는 같은 질문에 다른 방법으로 답합니다. 배지를 더하면 규칙을 하나 더 만들어 목록에 넣습니다.
 - **홈의 줄:** 인기, 새 작품, 게임, 장르 줄은 모두 "어떤 작품을 어떤 순서로?"에 다른 방법으로 답합니다.
 
-- **랭킹:** "조회 기록으로 어떻게 순서를 매기나?"에 답합니다. 지금 방법은 `viewsInLast7Days` 하나입니다. 방법을 바꿔도 배지와 홈은 그대로여야 하고, 테스트에서 가짜 방법으로 바꿔 끼워 확인합니다.
+- **랭킹:** "조회 기록으로 어떻게 순서를 매기나?"에 답합니다. 지금 방법은 `views_in_last_7_days` 하나입니다. 방법을 바꿔도 배지와 홈은 그대로여야 하고, 테스트에서 가짜 방법으로 바꿔 끼워 확인합니다.
 
 ## Repository: SQL 숨기기
 
-규칙은 `countViews(시각)`을 부를 뿐 데이터베이스를 모릅니다. 데이터베이스를 읽고 쓰는 코드(Drizzle)는 `repository.ts`에만 있습니다. 그래서 규칙은 데이터베이스 없이 테스트합니다.
+규칙은 `count_views(시각)`을 부를 뿐 데이터베이스를 모릅니다. 데이터베이스를 읽고 쓰는 코드(SQLAlchemy)는 `repository.py`에만 있습니다. 그래서 규칙은 데이터베이스 없이 테스트합니다.
 
 ## Unit of Work: 함께 저장하기
 
-```ts
-await unitOfWork(database, async (transaction) => {
-  await new SeriesRepository(transaction).hide(id, reason)
-  await new ActivityRepository(transaction).add(Activity.SeriesHide, id)
-})
+```python
+with unit_of_work(session):
+    SeriesRepository(session).hide(series_id, reason)
+    ActivityRepository(session).add(Activity.SERIES_HIDE, series_id)
 ```
 
-repository는 받은 데이터베이스로 만듭니다. 그래서 같은 코드가 transaction 안에서도 그대로 돌아갑니다. 실제 예는 [`taxonomy/first-genres.ts`](taxonomy/first-genres.ts)입니다.
+repository는 받은 `session`으로 만듭니다. 그래서 같은 코드가 요청 안에서도, 테스트에서도 그대로 돌아갑니다. 실제 예는 [`taxonomy/first_genres.py`](taxonomy/first_genres.py)입니다.
 
-안의 일이 하나라도 실패하면 모두 없던 일이 됩니다. 그래서 작품은 숨겼는데 기록이 없는 일은 생기지 않습니다. 여기서는 데이터베이스의 transaction 하나로 만든 가장 간단한 모양입니다.
+`with` 안의 일이 하나라도 실패하면 모두 없던 일이 됩니다. 그래서 작품은 숨겼는데 기록이 없는 일은 생기지 않습니다. 여기서는 데이터베이스의 transaction 하나로 만든 가장 간단한 모양입니다.
 
 ## Null Object: 손님도 사람
 
-로그인하지 않은 사람을 `null`로 두지 않고, `guest` 역할을 가진 `GUEST`로 둡니다. 그래서 `can(user, Permission.GamePlay)`는 누구에게나 똑같이 부릅니다. `if (user === null)`을 여기저기 쓰지 않아도 됩니다.
+로그인하지 않은 사람을 `null`로 두지 않고, `guest` 역할을 가진 `GUEST`로 둡니다. 그래서 `can(user, Permission.GAME_PLAY)`는 누구에게나 똑같이 부릅니다. `if user is None`을 여기저기 쓰지 않아도 됩니다.
 
 권한이 없을 때 대답만 다릅니다. 손님이면 401(로그인하세요), 회원이면 403(안 됩니다)입니다.
 
@@ -91,32 +90,26 @@ repository는 받은 데이터베이스로 만듭니다. 그래서 같은 코드
 요청 → 요청 번호 → 추적 → 같은 사이트 확인 → 로그인 확인 → 규칙
 ```
 
-Hono의 middleware로 만듭니다. 단계마다 다음으로 넘기거나, 거기서 멈추고 대답합니다. 단계는 앞뒤에 무엇이 있는지 모릅니다.
+FastAPI의 middleware로 만듭니다. 단계마다 다음으로 넘기거나, 거기서 멈추고 대답합니다. 단계는 앞뒤에 무엇이 있는지 모릅니다.
 
 ## Dependency Injection: 필요한 것을 받아 쓰기
 
-주소는 필요한 것을 적기만 하고, `depends.ts`가 준비해서 넣어 줍니다. 나중에 FastAPI의 `Depends`로 거의 그대로 옮깁니다.
-
-```ts
-addRoute(
-  app,
-  HIDE_SERIES, // contract/에 적은 방법, 주소, 대답의 모양
-  { user: requirePermission(Permission.SeriesHide), series: repository(SeriesRepository) },
-  async ({ user, series }, { params }) => { ... }, // 대답할 값을 돌려줌
-)
-```
-
-FastAPI로 옮기면 이렇게 됩니다.
+주소는 필요한 것을 `Depends`로 적기만 하고, FastAPI가 준비해서 넣어 줍니다.
 
 ```python
-@app.post("/api/v1/series/{id}/hide", response_model=Hidden)
-def hide_series(id: str, user=Depends(require_permission(Permission.SERIES_HIDE)), series=Depends(series_repository)):
-    ...
+@router.post("/{series_id}/hide", status_code=204)
+def hide_series(
+    series_id: UUID,
+    user: Annotated[User, Depends(require_permission(Permission.SERIES_HIDE))],
+    series: Annotated[SeriesRepository, Depends()],
+) -> None: ...
 ```
 
-실제 예는 [`taxonomy/routes.ts`](taxonomy/routes.ts)입니다.
+`Depends()`처럼 비워 두면 타입(`SeriesRepository`)을 그대로 만들어 줍니다. repository는 `session`을 받고, `session`은 다시 `Depends(get_session)`으로 받습니다. 이렇게 필요한 것이 줄줄이 이어집니다.
 
-직접 만들지 않고 받기 때문에, 테스트에서 가짜로 바꾸기 쉽습니다.
+실제 예는 [`taxonomy/routes.py`](taxonomy/routes.py)입니다.
+
+직접 만들지 않고 받기 때문에, 테스트에서 바꾸기 쉽습니다. 테스트는 `get_session` 하나만 테스트용 데이터베이스로 바꿉니다(`conftest.py`).
 
 ## 쓰지 않은 곳과 이유
 

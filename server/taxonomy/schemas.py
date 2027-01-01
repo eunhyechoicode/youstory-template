@@ -1,0 +1,13 @@
+# 장르의 주소가 대답하는 모양. openapi.json과 화면의 타입이 여기서 나옵니다.
+from uuid import UUID
+
+from server.api_model import ApiModel
+
+
+class Genre(ApiModel):
+    id: UUID
+    name: str
+
+
+class TopGenre(Genre):
+    children: list[Genre]
