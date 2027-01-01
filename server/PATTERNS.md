@@ -98,10 +98,23 @@ Hono의 middleware로 만듭니다. 단계마다 다음으로 넘기거나, 거�
 주소는 필요한 것을 적기만 하고, `depends.ts`가 준비해서 넣어 줍니다. 나중에 FastAPI의 `Depends`로 거의 그대로 옮깁니다.
 
 ```ts
-export const hideSeries = route(
-  { user: requirePermission(Permission.SeriesHide), series: seriesRepository },
-  async ({ user, series }, { params }) => { ... })
+addRoute(
+  app,
+  HIDE_SERIES, // contract/에 적은 방법, 주소, 대답의 모양
+  { user: requirePermission(Permission.SeriesHide), series: repository(SeriesRepository) },
+  async ({ user, series }, { params }) => { ... }, // 대답할 값을 돌려줌
+)
 ```
+
+FastAPI로 옮기면 이렇게 됩니다.
+
+```python
+@app.post("/api/v1/series/{id}/hide", response_model=Hidden)
+def hide_series(id: str, user=Depends(require_permission(Permission.SERIES_HIDE)), series=Depends(series_repository)):
+    ...
+```
+
+실제 예는 [`taxonomy/routes.ts`](taxonomy/routes.ts)입니다.
 
 직접 만들지 않고 받기 때문에, 테스트에서 가짜로 바꾸기 쉽습니다.
 

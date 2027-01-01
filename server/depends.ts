@@ -4,7 +4,7 @@
 
 export type Context = { request: Request; params: Record<string, string>; get: <T>(dep: Dep<T>) => Promise<T> }
 export type Dep<T> = (ctx: Context) => T | Promise<T>
-type Values<D> = { [K in keyof D]: D[K] extends Dep<infer T> ? T : never }
+export type Values<D> = { [K in keyof D]: D[K] extends Dep<infer T> ? T : never }
 
 export const overrides = new Map<Dep<unknown>, Dep<unknown>>()
 

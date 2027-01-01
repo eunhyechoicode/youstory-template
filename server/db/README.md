@@ -6,7 +6,7 @@
 | `migrations/` | `npm run db:generate`가 `schema.ts`에서 만든 SQL 파일. 손으로 쓰지 않고, merge된 것은 고치지 않습니다 |
 | `pool.ts` | PostgreSQL 연결 묶음. 하나만 있습니다(Singleton) |
 | `migrate.ts` | 아직 적용하지 않은 migration을 적용합니다. 서버가 시작할 때와 테스트가 부릅니다 |
-| `database-dependency.ts` | 주소가 데이터베이스를 받는 dependency. 테스트는 이것을 테스트용으로 바꿉니다 |
+| `dependencies.ts` | 주소가 저장소를 받는 법: `repository(GenreRepository)`. 테스트는 `database`만 테스트용으로 바꿉니다 |
 | `unit-of-work.ts` | 여러 저장을 함께 하거나 함께 되돌립니다 |
 
 **이름**

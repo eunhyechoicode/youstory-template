@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test'
 import { GenreListSchema, LIST_GENRES } from '../../contract/genres.ts'
 import { createTestDatabase, type TestDatabase } from '../../tests/helpers/test-database.ts'
 import { createApp } from '../app.ts'
-import { database } from '../db/database-dependency.ts'
+import { database } from '../db/dependencies.ts'
 import { overrides } from '../depends.ts'
 import { addFirstGenres } from './first-genres.ts'
 

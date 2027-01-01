@@ -136,10 +136,12 @@ The versions in `package.json` are fixed: do not change them.
 - SQL takes values as parameters, never by joining strings. Text from people is shown as text,
   never as HTML.
 - What changes data and its activity record go through one `unitOfWork`.
-- A route is made with `route` of `server/depends.ts` and added with `addRoute` of
-  `server/hono.ts`; it reads what came from outside with `readInput` of `server/input.ts`.
-  A repository is made from the database it is given (`new GenreRepository(database)`), so
-  that the same code runs on the pool, inside a unit of work and on a test database.
+- An address is added in one call: `addRoute(app, ENDPOINT, { what it needs }, async (values)
+  => the answer)` of `server/hono.ts`. It names what it needs (`repository(GenreRepository)`,
+  `requirePermission(...)`) and never makes it; it returns the value to answer, never a
+  `Response`; it reads what came from outside with `readInput` of `server/input.ts`.
+- A repository is a class made from the database it is given (`new GenreRepository(database)`),
+  so that the same code runs on the pool, inside a unit of work and on a test database.
 - A migration that is merged is never changed: write the next one.
 - Never print, log or paste the contents of `.env`.
 
