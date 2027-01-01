@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
-import { GenreListSchema } from '../../contract/genres.ts'
+import { GenreListSchema, LIST_GENRES } from '../../contract/genres.ts'
 import { createTestDatabase, type TestDatabase } from '../../tests/helpers/test-database.ts'
 import { createApp } from '../app.ts'
 import { database } from '../db/database-dependency.ts'
@@ -19,8 +19,8 @@ after(async () => {
   await testDatabase.drop()
 })
 
-test('GET /api/v1/genres answers the tree in the shape of the contract', async () => {
-  const response = await createApp().fetch(new Request('http://localhost/api/v1/genres'))
+test('the list of genres answers the tree in the shape of the contract', async () => {
+  const response = await createApp().fetch(new Request(`http://localhost${LIST_GENRES.path}`))
   assert.equal(response.status, 200)
   const list = GenreListSchema.parse(await response.json())
   assert.deepEqual(

@@ -2,7 +2,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { basename } from 'node:path'
 import { test } from 'node:test'
-import { expectNone, files, inFolder, isRuleFile, isTest, literalsOf, text } from '../helpers/repository.mjs'
+import { code, expectNone, files, inFolder, isRuleFile, isTest, literalsOf, text } from '../helpers/repository.mjs'
 
 test('the version of Node stands only in .tool-versions', () => {
   const again = files.filter((file) => /^\.(nvmrc|node-version)$/.test(basename(file)))
@@ -70,4 +70,13 @@ test('no game id in server/ or app/', () => {
         .map((word) => `${file}: '${word}'`),
     )
   expectNone(found, 'Read game.json instead.')
+})
+
+test('an address of the API is written once, in contract/', () => {
+  // 서버와 화면이 주소를 따로 적으면 오타로 달라집니다. 둘 다 contract/의 endpoint를 씁니다.
+  const found = code
+    .filter(([file]) => !file.startsWith('contract/') && !isRuleFile(file))
+    .filter(([, source]) => literalsOf(source).some((literal) => /\/api\/v\d/.test(literal)))
+    .map(([file]) => file)
+  expectNone(found, 'Use the endpoint of contract/, or API_V1.')
 })

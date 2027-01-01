@@ -4,7 +4,7 @@ import { type Dep, overrides, route } from './depends.ts'
 
 afterEach(() => overrides.clear())
 
-const request = new Request('http://localhost/api/v1/example')
+const request = new Request('http://localhost/example')
 let asked = 0
 const currentUser: Dep<string> = () => {
   asked += 1

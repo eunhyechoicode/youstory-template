@@ -30,7 +30,7 @@
 |---|---|
 | [`rules.ts`](rules.ts) | 한 줄씩 저장된 장르를 나무로 묶음. 데이터베이스를 모름 |
 | [`repository.ts`](repository.ts) | 장르를 읽고 씀. Drizzle은 여기에만 |
-| [`routes.ts`](routes.ts) | `GET /api/v1/genres` |
+| [`routes.ts`](routes.ts) | 장르 목록의 주소. 방법과 주소는 [`contract/genres.ts`](../../contract/genres.ts)의 `LIST_GENRES`에 한 번만 적혀 있음 |
 | [`first-genres.ts`](first-genres.ts) | 빈 데이터베이스에 처음 장르를 넣음 |
 | [`index.ts`](index.ts) | 다른 폴더에 내놓는 것 |
 

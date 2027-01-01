@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { API_V1 } from '../contract/http.ts'
 import { createApp, openApiDocument } from './app.ts'
 
 test('every answer carries a request id, and an unknown address answers in the shape of an error', async () => {
-  const response = await createApp().fetch(new Request('http://localhost/api/v1/nothing'))
+  const response = await createApp().fetch(new Request(`http://localhost${API_V1}/nothing`))
   assert.equal(response.status, 404)
   const requestId = response.headers.get('X-Request-Id')
   assert.match(requestId ?? '', /^[0-9a-f-]{36}$/)

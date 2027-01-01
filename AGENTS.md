@@ -42,7 +42,7 @@ The versions in `package.json` are fixed: do not change them.
 | Versions of Node and tools | `.tool-versions` | CI reads it; no version of Node elsewhere (test) |
 | Version of PostgreSQL | `compose.yml` | |
 | Shape of the tables | `server/db/schema.ts` | migrations are generated from it, never written by hand |
-| Shape of requests and answers | `contract/<concept>.ts`, in zod | the server checks with it, `app/api.ts` takes its types from it, `npm run openapi` writes `server/openapi.json` from it (test). `contract/` imports nothing of ours but a file of enums, such as `permissions.ts` (test) |
+| Addresses, and the shape of requests and answers | `contract/<concept>.ts`, in zod | the server checks with it, `app/api.ts` takes its types from it, `npm run openapi` writes `server/openapi.json` from it (test). `contract/` imports nothing of ours but a file of enums, such as `permissions.ts` (test) |
 | Colours, fonts, radius | `app/index.css` and `app/layout.tsx` | the owner replaces these two files with a theme from tweakcn; do not change them (test) |
 | Components of shadcn | `components/ui/` | never edited; screens reach them only through `components/index.ts` (test) |
 
@@ -67,7 +67,10 @@ The versions in `package.json` are fixed: do not change them.
   with `is`, `has` or `can`.
 
 ## The server's addresses and the database
-- An address names things in the plural and in kebab-case: `/api/v1/series/:id/episodes`. An
+- An address is written once, as an endpoint in `contract/`: its `Method` (an enum), its path
+  built on `API_V1`, and the shape of its answer. The server adds it with `addRoute` and the
+  screen calls it with `call` of `app/api.ts`: nobody types `'/api/v1/...'` or `'GET'`. (test)
+- An address names things in the plural and in kebab-case: `/api/v1/series/{id}/episodes`. An
   action that is no plain change is a verb at the end: `POST /api/v1/series/:id/hide`.
 - JSON is in camelCase. A time is ISO 8601 with its offset. A list answers
   `{ "items": [...], "nextCursor": "..." | null }`. Creating answers 201, deleting 204, and

@@ -67,7 +67,7 @@
   "paths": {
     "/api/v1/genres": {
       "get": {
-        "summary": "장르 나무",
+        "summary": "큰 장르와 그 아래의 세부 장르",
         "responses": {
           "200": {
             "description": "큰 장르와 그 아래의 세부 장르",
