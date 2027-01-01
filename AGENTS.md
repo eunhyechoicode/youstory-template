@@ -135,7 +135,7 @@ The versions in `package.json` are fixed: do not change them.
 - What changes data and its activity record go through one `unitOfWork`.
 - A route is made with `route` of `server/depends.ts` and added with `addRoute` of
   `server/hono.ts`; it reads what came from outside with `readInput` of `server/input.ts`.
-  A repository is made from the database it is given (`createGenreRepository(database)`), so
+  A repository is made from the database it is given (`new GenreRepository(database)`), so
   that the same code runs on the pool, inside a unit of work and on a test database.
 - A migration that is merged is never changed: write the next one.
 - Never print, log or paste the contents of `.env`.

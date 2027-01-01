@@ -4,10 +4,10 @@ import { GenreListSchema } from '../../contract/genres.ts'
 import { database } from '../db/database-dependency.ts'
 import { type Dep, route } from '../depends.ts'
 import { addRoute, type App } from '../hono.ts'
-import { createGenreRepository, type GenreRepository } from './repository.ts'
+import { GenreRepository } from './repository.ts'
 import { toGenreTree } from './rules.ts'
 
-export const genreRepository: Dep<GenreRepository> = async ({ get }) => createGenreRepository(await get(database))
+export const genreRepository: Dep<GenreRepository> = async ({ get }) => new GenreRepository(await get(database))
 
 const listGenres = route({ genres: genreRepository }, async ({ genres }) =>
   Response.json(GenreListSchema.parse({ items: toGenreTree(await genres.findAll()), nextCursor: null })),

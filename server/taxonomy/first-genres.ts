@@ -2,13 +2,13 @@
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import type * as schema from '../db/schema.ts'
 import { unitOfWork } from '../db/unit-of-work.ts'
-import { createGenreRepository } from './repository.ts'
+import { GenreRepository } from './repository.ts'
 import { FIRST_GENRES } from './rules.ts'
 
 export async function addFirstGenres(database: NodePgDatabase<typeof schema>): Promise<void> {
   // 반쯤 들어간 채로 남지 않도록 모두 함께 저장합니다.
   await unitOfWork(database, async (transaction) => {
-    const repository = createGenreRepository(transaction)
+    const repository = new GenreRepository(transaction)
     if (!(await repository.isEmpty())) return
     for (const [name, children] of Object.entries(FIRST_GENRES)) await repository.addTopWithChildren(name, children)
   })

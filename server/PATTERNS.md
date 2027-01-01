@@ -70,8 +70,8 @@ pattern은 자주 만나는 문제를 푸는 이름 있는 방법입니다. **�
 
 ```ts
 await unitOfWork(database, async (transaction) => {
-  await createSeriesRepository(transaction).hide(id, reason)
-  await createActivityRepository(transaction).add(Activity.SeriesHide, id)
+  await new SeriesRepository(transaction).hide(id, reason)
+  await new ActivityRepository(transaction).add(Activity.SeriesHide, id)
 })
 ```
 
