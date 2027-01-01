@@ -6,6 +6,7 @@ const MB = 1024 * 1024
 export const POLICY = {
   session: { lifetimeMs: 7 * 24 * HOUR },
   ranking: { windowMs: 168 * HOUR },
+  scores: { top: 10 }, // 회차마다 보여 주는 게임 점수 순위
   badges: { newForMs: 168 * HOUR, popularTop: 3 },
   placement: { seriesPerRow: 10 },
   tags: { perSeries: 5, maxLength: 20 },
