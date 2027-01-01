@@ -4,12 +4,12 @@
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",
-    "dev": "node --env-file=.env fake-google/server.mjs & next dev",
+    "dev": "tsx --env-file=.env fake-google/main.ts & next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "tsx --test tests/rules.test.mjs \"server/**/*.test.ts\" \"fake-google/*.test.mjs\"",
+    "test": "tsx --test tests/rules.test.mjs \"server/**/*.test.ts\" \"fake-google/*.test.ts\"",
     "ui:add": "node scripts/ui.mjs",
     "db:generate": "drizzle-kit generate"
   },

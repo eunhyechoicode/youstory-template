@@ -25,6 +25,9 @@
     ],
     "allowJs": true,
     "paths": {
+      "@/components": [
+        "./components/index.ts"
+      ],
       "@/*": [
         "./*"
       ]

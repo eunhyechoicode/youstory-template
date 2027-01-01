@@ -169,9 +169,9 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <path d="M700 95H740M700 170H740"/><rect class="k" x="740" y="68" width="170" height="54"/><text x="825" y="100" text-anchor="middle">PostgreSQL</text><rect class="k" x="740" y="143" width="170" height="54"/><text x="825" y="175" text-anchor="middle">영상과 표지 파일</text></svg>
 <h3>코드를 쓰는 규칙: AGENTS.md</h3>
 <p>나중에 리팩토링에 시간을 쓰지 않도록 첫 commit부터 지킵니다. 시작 저장소의 <code>AGENTS.md</code>에 있고, <code>CLAUDE.md</code>는 그것을 읽어 옵니다. 이 문서는 무엇을 만드는지, <code>AGENTS.md</code>는 코드를 어떻게 쓰는지 정합니다. 둘이 다르면 이 문서를 따르고 <code>AGENTS.md</code>를 고칩니다. 이 문서는 저장소의 <code>docs/youstory-prd.html</code>에 있습니다.</p>
-<ul><li>기계가 볼 수 있는 규칙은 <code>tests/rules.test.mjs</code>가 확인합니다: 파일은 300줄까지, import는 한 방향, enum의 낱말과 게임 이름을 글자로 다시 쓰지 않기, <code>process.env</code>와 지금 시각과 Node 버전은 정해진 파일에만, 타입 검사를 피하는 표시(<code>any</code>, <code>@ts-ignore</code>) 없음, 진짜 이메일과 폴더 주소 없음, 테스트는 코드 옆에 같은 이름으로, 옛 이름 없음, shadcn의 파일을 고치지 않기, wrapper만 쓰기, 색과 글꼴은 테마에서만.</li>
+<ul><li>기계가 볼 수 있는 규칙은 <code>tests/rules.test.mjs</code>가 확인합니다: 파일은 300줄까지, import는 한 방향, enum의 낱말과 게임 이름을 글자로 다시 쓰지 않기, <code>process.env</code>와 지금 시각과 Node 버전은 정해진 파일에만, 타입 검사를 피하는 표시(<code>any</code>, <code>@ts-ignore</code>) 없음, 진짜 이메일과 폴더 주소 없음, 테스트는 코드 옆에 같은 이름으로, 옛 이름 없음, 주석은 한국어, shadcn의 파일을 고치지 않기, 부품은 <code>@/components</code>에서만 가져오고 <code>className</code>을 주지 않기, 색과 글꼴은 테마에서만.</li>
 <li><code>npm test</code>와 CI에 이 테스트가 들어갑니다. 규칙과 테스트는 더할 수만 있고, 느슨하게 하거나 지우거나 건너뛰지 않습니다.</li>
-<li>본보기는 이미 있는 <code>config.ts</code>, <code>config.test.ts</code>, <code>permissions.ts</code>, <code>depends.ts</code>입니다. 본보기를 확인받으려고 멈추지 않습니다.</li></ul>
+<li>본보기는 이미 있는 <code>config.ts</code>, <code>config.test.ts</code>, <code>permissions.ts</code>, <code>depends.ts</code>, 그리고 역할마다 파일을 나눈 <code>fake-google/</code>입니다. 본보기를 확인받으려고 멈추지 않습니다.</li></ul>
 <h3>server 폴더의 구조</h3>
 <p>폴더 이름이 곧 개념입니다. 처음 보는 사람이 폴더 하나만 읽고 그 개념을 이해할 수 있어야 합니다. 시작 저장소의 <code>server/README.md</code>와 폴더마다 있는 <code>README.md</code>를 따르고, 규칙을 바꾸면 README도 함께 고칩니다.</p>
 <div class="x"><table><tr><th>묶음</th><th>폴더</th><th>답하는 질문</th></tr>
@@ -213,14 +213,16 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <li><code>app/</code>은 <code>server/</code>를 가져올 수 없으므로 <code>openapi.json</code>에서 만든 타입을 씁니다(<code>npm run openapi</code>가 둘 다 만듭니다). <code>openapi.json</code>에 적힌 값이 enum과 같은지 테스트가 확인합니다.</li>
 <li>Node의 기본 TypeScript 실행은 enum을 읽지 못합니다. 테스트와 스크립트는 enum을 지원하는 도구로 실행합니다.</li></ul>
 <h3>화면: Tailwind CSS와 shadcn/ui</h3>
-<svg viewBox="0 0 920 120" role="img" aria-label="화면은 wrapper만 쓰고, wrapper가 shadcn의 부품을 감싼다. 색과 글꼴은 테마 파일 두 개에서 온다">
-<rect class="k" x="10" y="30" width="200" height="60"/><text class="b" x="110" y="56" text-anchor="middle">화면 app/</text><text class="s" x="110" y="76" text-anchor="middle">wrapper만 씀</text>
+<svg viewBox="0 0 920 120" role="img" aria-label="화면은 components의 문 하나로 부품을 받고, wrapper가 shadcn의 부품을 감싼다. 색과 글꼴은 테마 파일 두 개에서 온다">
+<rect class="k" x="10" y="30" width="200" height="60"/><text class="b" x="110" y="56" text-anchor="middle">화면 app/</text><text class="s" x="110" y="76" text-anchor="middle">@/components만 씀</text>
 <path d="M210 60H270"/><rect class="g" x="270" y="30" width="230" height="60"/><text class="b" x="385" y="56" text-anchor="middle">components/wrappers/</text><text class="s" x="385" y="76" text-anchor="middle">고칠 곳은 여기뿐</text>
 <path d="M500 60H560"/><rect x="560" y="30" width="170" height="60"/><text class="b" x="645" y="56" text-anchor="middle">components/ui/</text><text class="s" x="645" y="76" text-anchor="middle">shadcn, 고치지 않음</text>
 <path d="M730 60H770"/><rect class="k" x="770" y="30" width="140" height="60"/><text class="b" x="840" y="56" text-anchor="middle">테마</text><text class="s" x="840" y="76" text-anchor="middle">index.css, layout.tsx</text></svg>
-<ul><li><b>shadcn의 파일은 고치지 않습니다.</b> <code>components/ui/</code>는 <code>npm run ui:add -- 이름</code>으로만 더하거나 새로 받습니다. 그래야 shadcn의 새 버전을 받아도 잃는 것이 없습니다. 받은 파일의 지문을 <code>components/ui.lock.json</code>에 적어 두고, 손으로 고치면 테스트가 실패합니다.</li>
-<li><b>화면은 wrapper만 씁니다.</b> <code>components/wrappers/</code>가 shadcn의 부품을 감싸고, 모양을 바꿀 일이 있으면 wrapper만 고칩니다. <code>components/ui/</code>를 가져다 쓸 수 있는 곳은 wrapper뿐입니다.</li>
-<li>wrapper는 <code>className</code>을 받지 않고 <code>fullWidth</code>처럼 뜻이 있는 이름을 받습니다. 그래서 화면에서 Tailwind class로 shadcn 부품의 모양을 바꿀 수 없습니다. 본보기는 <code>components/wrappers/button.tsx</code>입니다.</li>
+<ul><li><b>화면이 부품을 가져오는 문은 하나입니다:</b> <code>import { Button, Card } from '@/components'</code>. <code>components/ui/</code>나 <code>components/wrappers/</code>에서 직접 가져오지 않습니다.</li>
+<li><code>components/index.ts</code>는 <code>npm run ui:add</code>가 씁니다. 부품마다 한 줄이고, wrapper가 있으면 wrapper를, 없으면 shadcn의 것을 내보냅니다.</li>
+<li><b>shadcn의 파일은 고치지 않습니다.</b> <code>components/ui/</code>는 <code>npm run ui:add -- 이름</code>으로만 더하거나 새로 받습니다. 그래야 shadcn의 새 버전을 받아도 잃는 것이 없습니다. 받은 파일의 지문을 <code>components/ui.lock.json</code>에 적어 두고, 손으로 고치면 테스트가 실패합니다.</li>
+<li><b>모양은 wrapper에서만 바꿉니다.</b> 화면에서 부품에 <code>className</code>을 주지 않습니다. 모양을 바꿀 일이 생기면 <code>components/wrappers/이름.tsx</code>를 만들고 <code>npm run ui:add</code>를 실행합니다. 화면의 코드는 고치지 않습니다.</li>
+<li>wrapper는 <code>className</code>을 받지 않고 <code>fullWidth</code>처럼 뜻이 있는 이름을 받습니다. 본보기는 <code>components/wrappers/button.tsx</code>입니다.</li>
 <li><b>테마는 두 파일이 정합니다:</b> <code>app/index.css</code>(색, 글꼴, 둥글기)와 <code>app/layout.tsx</code>(어두운 모드). 지금 테마는 tweakcn의 "Supabase"이고 어두운 모드입니다. 글꼴은 컴퓨터에 이미 있는 것을 쓰고, 내려받는 글꼴(웹 폰트)은 쓰지 않습니다. tweakcn에서 받은 것으로 이 둘만 바꾸면 사이트 전체가 바뀌어야 합니다.</li>
 <li>그래서 다른 곳에는 색과 글꼴을 적지 않습니다. <code>bg-primary</code>, <code>text-muted-foreground</code>처럼 테마의 이름만 쓰고, <code>bg-red-500</code>이나 <code>#ff0000</code>은 쓰지 않습니다. 게임 안의 그림은 예외입니다.</li>
 <li>세 팀이 같은 테마를 씁니다. 개발팀은 이 두 테마 파일을 고치지 않습니다. 화면의 배치와 나머지 모양은 자유이고, 예쁜 정도는 채점하지 않습니다.</li>

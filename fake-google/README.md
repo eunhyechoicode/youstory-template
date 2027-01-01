@@ -4,7 +4,7 @@
 
 ```bash
 # 저장소의 맨 위에서. 앱과 같은 .env를 읽습니다
-node --env-file=.env fake-google/server.mjs   # http://localhost:9000
+npx tsx --env-file=.env fake-google/main.ts   # http://localhost:9000 (OIDC_ISSUER의 포트)
 npm test                                      # 로그인 흐름 시험도 함께 실행됩니다
 ```
 

@@ -15,7 +15,7 @@ test('.env.example has every setting, and leaves only the secrets empty', () => 
 test('.env.example has no setting that nobody reads', () => {
   const asked = new Set<string>()
   readConfig(new Proxy(filled, { get: (env, name: string) => (asked.add(name), Reflect.get(env, name)) }))
-  asked.add('API_BASE_URL') // app/config.ts가 읽음
+  asked.add('API_BASE_URL') // app/config.ts가 읽습니다
   assert.deepEqual([...asked].sort(), Object.keys(example).sort())
 })
 

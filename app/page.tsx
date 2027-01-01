@@ -1,4 +1,4 @@
-import { Button } from '@/components/wrappers/button'
+import { Button } from '@/components'
 
 export default function HomePage() {
   return (

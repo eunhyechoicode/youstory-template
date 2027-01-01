@@ -1,0 +1,10 @@
+// 화면이 부품을 가져오는 곳은 여기 하나입니다. npm run ui:add가 씁니다. 손으로 고치지 않습니다.
+export { Badge } from './ui/badge'
+export { Button } from './wrappers/button'
+export { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card'
+export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from './ui/dialog'
+export { Input } from './ui/input'
+export { Label } from './ui/label'
+export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue } from './ui/select'
+export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from './ui/table'
+export { Textarea } from './ui/textarea'
