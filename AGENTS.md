@@ -1,0 +1,130 @@
+# How this repository is written
+
+The PRD (`docs/youstory-prd.html`) says what to build; this file says how the code is written.
+Where the two differ, the PRD wins: say so in the pull request and correct this file there. These rules hold from
+the first commit, so that no time goes into refactoring later. A reviewer checks every
+change against them. A rule marked (test) has a test that fails when it is broken: most are
+in `tests/rules.test.mjs`. Add to those tests when you find a new old form. Never loosen,
+skip or delete one to get green.
+
+Read first: `server/README.md` (what each folder is) and `server/PATTERNS.md` (which design
+pattern stands where, and why).
+
+## Commands
+| | |
+|---|---|
+| `mise install`, `npm ci`, `npm run setup` | once after cloning; `setup` again when a setting was added |
+| `docker compose up -d --wait` | PostgreSQL on your own computer and in CI. A team's container has no Docker and gets a PostgreSQL beside it: `setup` writes its `DB_*` into `.env`. Do not install Docker there or look for a way around |
+| `npm run ui:add -- <name>` | adds or renews a component of shadcn and writes `components/ui.lock.json` |
+| `npm run db:generate` | writes the next SQL migration from `server/db/schema.ts` |
+| `npm run openapi`, `npm run test:e2e` | not in the starter: add them (OpenAPI file and types; Playwright, also in CI) |
+| `npm run dev` | the site on port 3000 and the fake Google on 9000 |
+| `node --test tests/rules.test.mjs` | the rules below, in a second |
+| `npm run build`, `typecheck`, `lint`, `test` | all four pass before a pull request is opened |
+
+Node cannot run an `enum` by itself: tests and scripts run with `tsx`, as `npm test` does.
+The versions in `package.json` are fixed: do not change them.
+
+## One source of truth
+| What | Where | |
+|---|---|---|
+| Names and meaning of settings and secrets | `server/config.ts` | the only file in `server/` that reads `process.env` (test) |
+| Values of settings and secrets | `.env`, untracked | `npm run setup` makes it; no second `.env.*` file |
+| The list of what `.env` needs | `.env.example` | secrets are marked `[SECRET]` and left empty (test) |
+| Numbers in the product rules | `server/policy.ts` | once, with the unit in the name |
+| The time now | `server/clock.ts` | nobody else calls `Date.now()`, `new Date()` or SQL `now()` (test) |
+| Kinds of errors and the shape of an error answer | `server/errors.ts` | |
+| Roles and permissions | `server/authorization/permissions.ts` | |
+| Games and their outcomes | `games/<id>/game.json` | no game id in `server/` or `app/` (test) |
+| Genres | the database | an operator changes them |
+| Versions of Node and tools | `.tool-versions` | CI reads it; no version of Node elsewhere (test) |
+| Version of PostgreSQL | `compose.yml` | |
+| Shape of the tables | `server/db/schema.ts` | migrations are generated from it, never written by hand |
+| Shape of requests and answers | the zod schema beside the route | `npm run openapi` writes `server/openapi.json` and the types of `app/` from it (test) |
+| Colours, fonts, radius | `app/index.css` and `app/layout.tsx` | the owner replaces these two files with a theme from tweakcn; do not change them (test) |
+| Components of shadcn | `components/ui/` | never edited; only `components/wrappers/` uses them (test) |
+
+- No default stands twice. A wrong setting is named together with what is allowed.
+- No real value in a tracked file, a commit message or a pull request: no key, account,
+  host name, home folder, e-mail or person's name. Examples use `example.com`. (test)
+- A secret that was ever pushed is replaced with a new one, not only deleted.
+
+## Names
+- Use the word of the platform or library in use. A word of our own only where it has none.
+- A name says what the thing does or allows.
+- The same thing has the same name in the settings, the code, the documents and the UI.
+- A fixed set of words (role, permission, activity, rating, badge, status) is an `enum`,
+  defined once beside what it describes. No bare string stands in its place. (test)
+
+## Shape of the code
+- Folders in `server/` follow concepts. One question decides where a file stands: what role
+  has it? `rules.ts` decides, `repository.ts` reads and writes the database with Drizzle, `routes.ts`
+  takes the request,
+  `index.ts` only gives the folder's parts to others. Make only the files that are needed.
+- One file has one role and at most 300 lines. Split by role before it gets there. (test)
+- Code reads like sentences: questions with a name (`isVisibleTo(user, series)`), early
+  returns, no chain of `else if`, no long function without a stated reason.
+- A line copied into several files is a sign of a wrong structure: fix the structure.
+- Imports go in one direction. (test)
+  - `server/` never imports `app/`, `next` or `react`. `app/` never imports `server/`,
+    except a `route.ts` that only passes the request on.
+  - `accounting`, `ranking`, `badges`, `placement`: a later one uses an earlier one, never the
+    other way.
+- Use a design pattern where it has a real use; build no framework ahead of need.
+- No `any`, `@ts-ignore`, `@ts-expect-error` or `eslint-disable`. (test)
+- A new npm package needs a reason in the pull request. Look first whether Node, Next.js or
+  the code here does it already.
+
+## Screens
+- Libraries: Tailwind CSS and shadcn/ui. Read `components/README.md`.
+- Never edit a file in `components/ui/`, and never restyle a shadcn component with Tailwind
+  classes from a screen. Write a wrapper in `components/wrappers/` and change only the wrapper,
+  so that a new version of shadcn can replace `components/ui/` at any time. (test)
+- A wrapper takes no `className`; it takes props with a meaning, such as `fullWidth`. (test)
+- Use only the names of the theme (`bg-primary`, `text-muted-foreground`, `border-border`): no
+  palette class such as `bg-red-500`, no hex or `oklch()` colour, no font outside the theme and no
+  downloaded font (`next/font`, `@font-face`, a link to a font site): the theme uses the fonts of
+  the computer. A game's own drawing inside `games/` is free. (test)
+
+## Safety
+- The server checks every permission with `can` or `requirePermission`; hiding a button is not
+  a check. What a person may not know about answers 404.
+- Rules throw `AppError`; one place turns it into the answer. No empty `catch`: handle an error
+  or let it go up.
+- The routes of the server stand in one Hono app, `server/app.ts`; middleware is Hono middleware.
+- SQL takes values as parameters, never by joining strings. Text from people is shown as text,
+  never as HTML.
+- What changes data and its activity record go through one `unitOfWork`.
+- A migration that is merged is never changed: write the next one.
+- Never print, log or paste the contents of `.env`.
+
+## Language
+- What people see in the site, the READMEs and the comments in `server/` are in Korean, in
+  short plain sentences: the owner of this repository learns from them. Names are in English.
+- A comment says why, not what the next line does.
+
+## Tests and documents
+- A test stands beside its code with the same name: `rules.ts` and `rules.test.ts`. What needs
+  the database is in `repository.test.ts` or `routes.test.ts`. (test)
+- A test never imports another test. Helpers that several tests use stand in `tests/helpers/`.
+  (test) Tests of the whole repository and browser tests stand in `tests/`.
+- A change of code changes the documents in the same pull request. After a rename, add the old
+  name to `OLD_NAMES` in `tests/rules.test.mjs`. (test)
+
+- Each test run makes its own database on the server that `DB_*` names and drops it at the end,
+  and takes free ports. Two developers may test at the same time; no test starts Docker.
+- Do not ask a person while you work. Where the PRD is silent, take the simplest way and write
+  it in the README.
+- Split the PRD into stories yourselves. Every change reaches main through a pull request that
+  is merged only when CI is green.
+- When you fix a bug, first write the test that shows it.
+
+## When a refactoring is needed after all
+- Behaviour stays: same answers, same order, same words, shown by a comparison with main.
+- One refactoring stays under 1,500 changed lines. If it does not fit, cut it; do not raise
+  the limit.
+- Refactoring first, features after. The next change opens only when main is green.
+- First one file as the example to look at; the rest follows that file. For new code the
+  examples are here already: `server/config.ts` with `server/config.test.ts`,
+  `server/authorization/permissions.ts` and `server/depends.ts`. Do not wait for another one.
+- Add the test that finds the old form, so that it does not come back.

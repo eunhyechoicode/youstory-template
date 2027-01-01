@@ -1,0 +1,43 @@
+# server
+
+폴더 이름이 곧 개념입니다. 궁금한 개념의 폴더를 열고 `README.md`, `rules.ts` 순서로 읽으면 됩니다.
+
+| 읽는 순서 | 폴더 | 답하는 질문 |
+|---|---|---|
+| 1 | [`authentication/`](authentication/README.md) | 누구인가? |
+| 2 | [`authorization/`](authorization/README.md) | 무엇을 해도 되나? |
+| 3 | [`accounting/`](accounting/README.md) | 무엇을 했나? |
+| 4 | [`taxonomy/`](taxonomy/README.md) | 어느 장르인가? |
+| 5 | [`tags/`](tags/README.md) | 창작자는 뭐라고 부르나? |
+| 6 | [`ranking/`](ranking/README.md) | 무엇이 인기 있나? |
+| 7 | [`badges/`](badges/README.md) | 어떤 표시를 붙이나? |
+| 8 | [`placement/`](placement/README.md) | 홈의 어디에 놓나? |
+
+개념을 받쳐 주는 폴더: `catalog/`(시리즈와 회차), [`games/`](games/README.md)(영상 사이의 게임과 결과에 따른 다음 영상), `middleware/`(모든 요청이 지나는 길), `db/`(PostgreSQL 연결과 SQL migration).
+
+설정과 secrets는 [`config.ts`](config.ts)에서만 읽고, 규칙에 나오는 숫자는 [`policy.ts`](policy.ts)에만 적습니다. 지금 시각은 [`clock.ts`](clock.ts)에서만 묻고, 오류의 종류와 대답의 모양은 [`errors.ts`](errors.ts)에 있습니다.
+
+역할과 권한은 [`authorization/permissions.ts`](authorization/permissions.ts) 한 파일에만 적습니다. 주소가 필요한 것을 받는 방법은 [`depends.ts`](depends.ts)에 있습니다.
+
+## 폴더 안의 파일
+
+| 파일 | 하는 일 |
+|---|---|
+| `README.md` | 개념, 규칙, 예. 코드를 몰라도 읽을 수 있게 |
+| `rules.ts` | 규칙만. 데이터베이스와 HTTP를 모름 |
+| `rules.test.ts` | 규칙의 예. README의 예가 모두 들어 있음 |
+| `repository.ts` | Drizzle로 데이터베이스를 읽고 쓰는 곳. 여기뿐 |
+| `routes.ts` | 주소를 받아 rules와 repository를 부름 |
+
+필요 없는 파일은 만들지 않습니다. 다른 폴더의 것을 쓸 때는 그 폴더의 `index.ts`가 내놓은 것만 씁니다.
+
+어느 곳에 어떤 design pattern을 썼는지는 [`PATTERNS.md`](PATTERNS.md)에 있습니다.
+
+## 이어지는 순서
+
+```
+accounting (조회) → ranking (순위) → badges (인기) → placement (홈의 줄)
+taxonomy (장르) ─────────────────────────────────→ placement (장르 줄)
+```
+
+화살표의 반대쪽으로는 가져다 쓰지 않습니다. 예를 들어 ranking은 badges를 모릅니다.

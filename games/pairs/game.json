@@ -1,0 +1,11 @@
+{
+  "id": "pairs",
+  "title": "짝 맞추기",
+  "version": 1,
+  "outcomes": [
+    { "id": "great", "label": "30초 안에 다 찾음" },
+    { "id": "good", "label": "60초 안에 다 찾음" },
+    { "id": "fail", "label": "시간이 지남" }
+  ],
+  "skipTo": "fail"
+}

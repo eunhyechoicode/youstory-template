@@ -1,0 +1,16 @@
+# secrets: 값은 .env에만 있고, .env는 올리지 않습니다
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret*.json
+
+# 만들어지는 것
+node_modules/
+.next/
+/data/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/

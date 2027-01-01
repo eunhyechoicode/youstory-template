@@ -1,0 +1,10 @@
+{
+  "id": "runner",
+  "title": "달리기",
+  "version": 1,
+  "outcomes": [
+    { "id": "success", "label": "끝까지 달림" },
+    { "id": "fail", "label": "세 번 부딪힘" }
+  ],
+  "skipTo": "fail"
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# commit하기 전에 secret이 들어 있는지 봅니다. 찾으면 commit을 멈춥니다.
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env(\.|$)' | grep -vE '(^|/)\.env\.example$'; then
+  echo '위 파일에는 secret이 있어서 commit하지 않습니다.' >&2
+  exit 1
+fi
+if ! command -v gitleaks >/dev/null; then
+  echo 'gitleaks가 없습니다. mise install을 먼저 실행하세요.' >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner
