@@ -19,7 +19,7 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <header><div><h1>YouStory 첫 버전</h1>
 <p>영상 사이에 진짜 게임이 들어가는 작품을 올리고, 찾고, 즐기는 웹사이트입니다. 모든 기능은 <b>가장 간단한 버전</b>으로 만듭니다.</p></div></header>
 <main>
-<nav><a href="#scope">범위</a><a href="#model">작품의 구조</a><a href="#class">분류와 배치</a><a href="#aaa">3A</a><a href="#game">게임</a><a href="#work">기능 묶음</a><a href="#tech">기술</a><a href="#test">자동 테스트</a><a href="#done">완료 조건</a></nav>
+<nav><a href="#scope">범위</a><a href="#model">작품의 구조</a><a href="#class">분류와 배치</a><a href="#aaa">3A</a><a href="#game">게임</a><a href="#work">기능 묶음</a><a href="#tech">기술</a><a href="#test">자동 테스트</a><a href="#alone">스스로 정하기</a><a href="#done">완료 조건</a></nav>
 
 <h2 id="scope">범위</h2>
 <p><b>성공한 모습:</b> 회원이 구글 계정으로 로그인해 영상을 올리고 게임을 넣어 공개합니다. 손님은 홈에서 그 작품을 찾아 영상을 보고, 게임을 하고, 결과에 맞는 다음 영상을 봅니다.</p>
@@ -321,6 +321,40 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <tr><td>짝 맞추기</td><td><code>card</code>(속성 <code>data-pair</code>에 그림 번호)</td></tr>
 <tr><td>운영자</td><td><code>genre-item</code> <code>genre-name</code> <code>genre-save</code> <code>genre-add</code> <code>genre-merge-to</code> <code>genre-merge</code> <code>row-item</code> <code>row-up</code> <code>row-down</code> <code>hide-reason</code> <code>series-hide</code> <code>series-unhide</code> <code>log-item</code>(속성 <code>data-action</code>) <code>log-filter</code></td></tr></table></div>
 
+<h2 id="alone">묻지 않고 스스로 정하기</h2>
+<p>개발팀은 처음부터 끝까지 사람에게 묻지 않습니다. 물어볼 일이 생기면 아래 순서로 스스로 정하고 계속합니다. 기다리거나 멈추지 않습니다.</p>
+<h3>정하는 순서</h3>
+<ol><li>이 문서에 있으면 그대로 합니다.</li>
+<li>없으면 <code>AGENTS.md</code>와 시작 저장소의 README, 본보기(<code>server/taxonomy/</code>)를 따릅니다.</li>
+<li>거기에도 없으면 <b>가장 간단한 쪽</b>을 고릅니다. 둘이 비슷하면 코드가 적은 쪽입니다. 고른 것을 README의 "PRD에 없어서 정한 것"에 한 줄로 적습니다.</li>
+<li>이 문서의 두 곳이 서로 다르면 더 자세히 적힌 쪽을 따르고, 같은 곳에 적습니다.</li>
+<li>할 수 없는 일이면 할 수 있는 가장 가까운 것을 만들고, README의 "하지 못한 것"에 무엇을 왜 못 했는지 적습니다. 그 일 때문에 나머지를 멈추지 않습니다.</li></ol>
+<h3>미리 정해 둔 것</h3>
+<table><tr><th>물어볼 만한 것</th><th>답</th></tr>
+<tr><td>이 문서에 없는 기능을 더해도 되나</td><td style="white-space:normal">안 됩니다. 적힌 것만 만듭니다. 더 좋아 보여도 더하지 않습니다</td></tr>
+<tr><td>진짜 구글로 시험해야 하나</td><td style="white-space:normal">아닙니다. 진짜 구글의 열쇠는 주지 않습니다. 가짜 구글로만 시험하고, 바꾸는 방법만 README에 적습니다</td></tr>
+<tr><td>시트콤 영상을 올려 두어야 하나</td><td style="white-space:normal">아닙니다. 끝난 뒤에 사람이 화면에서 올립니다. 개발팀은 <code>samples/tiny/</code>로 테스트만 합니다</td></tr>
+<tr><td>npm 패키지를 더해도 되나</td><td style="white-space:normal">됩니다. Node, Next.js, 이미 있는 패키지로 안 될 때만 더하고, PR에 이유를 적고, 버전을 끝자리까지 적습니다. 이미 있는 패키지의 버전은 바꾸지 않습니다</td></tr>
+<tr><td>shadcn의 부품을 더해도 되나</td><td style="white-space:normal">됩니다. <code>npm run ui:add -- 이름</code>으로 더합니다</td></tr>
+<tr><td>시작 저장소의 코드가 틀렸으면</td><td style="white-space:normal">고치고 PR에 이유를 적습니다. 규칙 테스트가 맞는 코드를 잘못 잡으면 테스트를 더 정확하게 고칩니다. 그 규칙이 막으려던 것은 계속 막아야 합니다</td></tr>
+<tr><td>CI를 바꿔도 되나</td><td style="white-space:normal">단계를 더할 수만 있습니다(브라우저 테스트, Playwright의 브라우저 설치). 있는 단계를 빼거나 실패해도 지나가게 하지 않습니다</td></tr>
+<tr><td>저장소의 설정을 바꿔도 되나</td><td style="white-space:normal">안 됩니다. branch 보호, 공개 여부, secret은 건드리지 않습니다</td></tr>
+<tr><td>데이터베이스나 도구가 컨테이너에 없으면</td><td style="white-space:normal">PostgreSQL, Node, gitleaks, Playwright의 브라우저는 컨테이너에 있습니다. 없어 보이면 <code>mise install</code>과 <code>npm run setup</code>을 다시 실행합니다. Docker를 설치하지 않습니다</td></tr>
+<tr><td>commit 메시지의 언어</td><td style="white-space:normal">자유입니다. PR의 제목과 설명만 한국어입니다</td></tr>
+<tr><td>화면에 보이는 시각</td><td style="white-space:normal">서울 시각으로 보여 줍니다</td></tr>
+<tr><td>시리즈, 회차, 올린 영상의 개수에 한도가 있나</td><td style="white-space:normal">없습니다. 한도는 이 문서에 적힌 것뿐입니다</td></tr>
+<tr><td>작품을 지우면 조회와 게임 결과는</td><td style="white-space:normal">함께 지웁니다. 활동 기록만 남고, 대상의 번호를 글자로 가집니다(foreign key 없음)</td></tr>
+<tr><td>게임이 점수를 안 보내면</td><td style="white-space:normal"><code>score</code>는 꼭 있어야 합니다. 없으면 모양이 틀린 것으로 보고 받지 않습니다</td></tr>
+<tr><td>운영자가 남의 비공개 작품을 볼 수 있나</td><td style="white-space:normal">없습니다. 비공개는 만든 사람만 봅니다. 운영자가 보는 것은 공개했다가 숨긴 작품입니다</td></tr>
+<tr><td>만든 사람이 자기 공개 작품을 보면 조회인가</td><td style="white-space:normal">조회입니다. 다른 사람과 똑같이 셉니다</td></tr>
+<tr><td>홈의 줄을 운영자가 감출 수 있나</td><td style="white-space:normal">없습니다. 순서만 바꿉니다</td></tr></table>
+<h3>개발팀이 자유롭게 정하는 것</h3>
+<p>아래는 어떻게 정해도 됩니다. README에 적을 필요도 없습니다.</p>
+<ul><li>이 문서에 적히지 않은 <code>/api/v1</code>, <code>/auth</code>, <code>/media</code>의 주소와 모양, 파일을 올리는 방법.</li>
+<li>쿠키의 이름, 표와 칸의 이름(이 문서에 적힌 <code>request_log</code>, <code>user_roles</code>는 그대로), 파일을 디스크에 두는 모양.</li>
+<li>화면의 배치, 글, 이 문서에 없는 <code>data-testid</code>.</li>
+<li>게임의 그림, 속도, 어려운 정도.</li>
+<li>Story를 나누는 법과 순서, PR의 크기, branch의 이름.</li></ul>
 <h2 id="done">완료 조건</h2>
 <ul><li>이 문서만 보고 만듭니다. 진행하는 동안 사람에게 묻지 않고, 이 문서에 없는 것은 가장 간단한 쪽을 고른 뒤 README에 적습니다.</li>
 <li>이 문서의 모든 규칙이 동작하고, 모든 변경이 PR로 <code>main</code>에 merge되었습니다.</li>
@@ -329,5 +363,6 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <li>테스트에는 권한 표, 역할을 하나 더해도 다른 코드를 고치지 않는다는 것, 테스트용 게임 폴더를 하나 더해도 코드를 고치지 않고 회차에 넣어 끝까지 볼 수 있다는 것, 랭킹의 방법을 가짜로 바꿔도 배지와 홈의 코드를 고치지 않는다는 것, 요청 추적, 랭킹과 점수 순위와 배지의 규칙, 그리고 "로그인부터 작품을 공개하고 손님이 게임까지 하는" 브라우저 테스트(Playwright)가 있습니다. 테스트에서 올리는 영상은 시작 저장소의 <code>samples/tiny/</code>를 씁니다. 보여 줄 때 쓰는 시트콤 두 회차는 <code>samples/sitcom/</code>에 있고, 화면에서 직접 올려서 씁니다. 자동으로 넣어 주는 기능은 만들지 않습니다.</li>
 <li>개발팀이 스스로 리뷰하고 merge합니다. <code>main</code>에 직접 push하지 않습니다. PR의 제목과 설명은 한국어로 씁니다.</li>
 <li>다 끝나면 <code>main</code>의 마지막 commit에 <code>v1.0.0</code> tag를 붙입니다. 이것이 끝났다는 표시입니다. 배포는 하지 않습니다.</li>
-<li>README에 실행 방법, 코드 구조, 진짜 구글로 바꾸는 방법이 있습니다. 이 문서와 다르게 만든 것이 있으면 이유를 적었습니다.</li></ul>
+<li>README에 실행 방법, 코드 구조, 진짜 구글로 바꾸는 방법, "PRD에 없어서 정한 것", "하지 못한 것"이 있습니다. 이 문서와 다르게 만든 것이 있으면 이유를 적었습니다.</li>
+<li>v1.0.0 tag를 붙인 뒤에는 더 고치지 않습니다. 사람에게 알리거나 확인을 기다리지 않습니다.</li></ul>
 </main></body></html>

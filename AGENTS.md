@@ -180,8 +180,12 @@ broke one of them.
 
 - Each test run makes its own database on the server that `DB_*` names and drops it at the end
   (`tests/helpers/test-database.ts`), and takes free ports. Two developers may test at the same time; no test starts Docker.
-- Do not ask a person while you work. Where the PRD is silent, take the simplest way and write
-  it in the README.
+- Do not ask a person while you work, and do not wait for one. The PRD's section "묻지 않고
+  스스로 정하기" gives the order: the PRD, then this file and the examples, then the simplest
+  way, written in the README under "PRD에 없어서 정한 것". What cannot be done goes under "하지
+  못한 것", and the rest goes on.
+- A rule test that catches right code is made more exact, never looser: what it was written
+  to stop stays stopped. Say so in the pull request. CI only gets steps added.
 - Split the PRD into stories yourselves. Every change reaches main through a pull request that
   is merged only when CI is green.
 - When you fix a bug, first write the test that shows it.
