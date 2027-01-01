@@ -23,3 +23,17 @@
 **예:** 프렌즈에는 "시트콤"만 저장합니다. 부모를 따라 올라가면 코미디이므로 "코미디"에서도 나옵니다.
 
 **헷갈리기 쉬운 것:** 운영자가 정한 갈래는 taxonomy, 창작자가 자유롭게 붙인 말은 `tags/`입니다.
+
+## 코드: 이 폴더가 본보기입니다
+
+| 파일 | 하는 일 |
+|---|---|
+| [`rules.ts`](rules.ts) | 한 줄씩 저장된 장르를 나무로 묶음. 데이터베이스를 모름 |
+| [`repository.ts`](repository.ts) | 장르를 읽고 씀. Drizzle은 여기에만 |
+| [`routes.ts`](routes.ts) | `GET /api/v1/genres` |
+| [`first-genres.ts`](first-genres.ts) | 빈 데이터베이스에 처음 장르를 넣음 |
+| [`index.ts`](index.ts) | 다른 폴더에 내놓는 것 |
+
+테스트도 세 가지입니다. `rules.test.ts`는 데이터베이스 없이, `repository.test.ts`와 `routes.test.ts`는 테스트용 데이터베이스를 새로 만들어서 확인합니다.
+
+이름 바꾸기, 더하기, 합치기와 운영자 화면은 아직 없습니다. 개발팀이 같은 모양으로 더합니다.

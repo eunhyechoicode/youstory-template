@@ -69,11 +69,13 @@ pattern은 자주 만나는 문제를 푸는 이름 있는 방법입니다. **�
 ## Unit of Work: 함께 저장하기
 
 ```ts
-await unitOfWork(async (tx) => {
-  await series.hide(tx, id, reason)
-  await activity.add(tx, "series.hide", id)
+await unitOfWork(database, async (transaction) => {
+  await createSeriesRepository(transaction).hide(id, reason)
+  await createActivityRepository(transaction).add(Activity.SeriesHide, id)
 })
 ```
+
+repository는 받은 데이터베이스로 만듭니다. 그래서 같은 코드가 transaction 안에서도 그대로 돌아갑니다. 실제 예는 [`taxonomy/first-genres.ts`](taxonomy/first-genres.ts)입니다.
 
 안의 일이 하나라도 실패하면 모두 없던 일이 됩니다. 그래서 작품은 숨겼는데 기록이 없는 일은 생기지 않습니다. 여기서는 데이터베이스의 transaction 하나로 만든 가장 간단한 모양입니다.
 

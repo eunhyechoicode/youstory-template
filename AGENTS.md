@@ -17,7 +17,8 @@ pattern stands where, and why).
 | `docker compose up -d --wait` | PostgreSQL on your own computer and in CI. A team's container has no Docker and gets a PostgreSQL beside it: `setup` writes its `DB_*` into `.env`. Do not install Docker there or look for a way around |
 | `npm run ui:add -- <name>` | adds or renews a component of shadcn and writes `components/ui.lock.json` and `components/index.ts` |
 | `npm run db:generate` | writes the next SQL migration from `server/db/schema.ts` |
-| `npm run openapi`, `npm run test:e2e` | not in the starter: add them (OpenAPI file and types; Playwright, also in CI) |
+| `npm run openapi` | writes `server/openapi.json` from the routes and `contract/`; run it after changing either (test) |
+| `npm run test:e2e` | not in the starter: add it (Playwright, also in CI) |
 | `npm run dev` | the site on port 3000 and the fake Google on 9000 |
 | `node --test "tests/rules/*.test.mjs"` | the rules below, in a second |
 | `npm run format` | Prettier writes the one form of the code; CI runs `format:check` |
@@ -41,7 +42,7 @@ The versions in `package.json` are fixed: do not change them.
 | Versions of Node and tools | `.tool-versions` | CI reads it; no version of Node elsewhere (test) |
 | Version of PostgreSQL | `compose.yml` | |
 | Shape of the tables | `server/db/schema.ts` | migrations are generated from it, never written by hand |
-| Shape of requests and answers | the zod schema beside the route | `npm run openapi` writes `server/openapi.json` and the types of `app/` from it (test) |
+| Shape of requests and answers | `contract/<concept>.ts`, in zod | the server checks with it, `app/api.ts` takes its types from it, `npm run openapi` writes `server/openapi.json` from it (test). `contract/` imports nothing of ours but a file of enums, such as `permissions.ts` (test) |
 | Colours, fonts, radius | `app/index.css` and `app/layout.tsx` | the owner replaces these two files with a theme from tweakcn; do not change them (test) |
 | Components of shadcn | `components/ui/` | never edited; screens reach them only through `components/index.ts` (test) |
 
@@ -106,8 +107,8 @@ The versions in `package.json` are fixed: do not change them.
 - Libraries: Tailwind CSS and shadcn/ui. Read `components/README.md` and `app/README.md`.
 - A screen is a server component. A file starts with `'use client'` only when it needs the
   browser (state, events, the player, the game frame), and its first comment says why.
-- A screen calls the server only through the functions of `app/api.ts`, with the types made
-  from `server/openapi.json`. No `fetch` elsewhere in `app/`. (test)
+- A screen calls the server only through the functions of `app/api.ts`, which checks every
+  answer with the schema of `contract/`. No `fetch` elsewhere in `app/`. (test)
 - Parts that only screens use stand in `app/_components/`; a part for one screen stands beside
   its `page.tsx`. Every control the PRD names carries its `data-testid`.
 - A screen takes every component from one door: `import { Button, Card } from '@/components'`.
@@ -132,6 +133,10 @@ The versions in `package.json` are fixed: do not change them.
 - SQL takes values as parameters, never by joining strings. Text from people is shown as text,
   never as HTML.
 - What changes data and its activity record go through one `unitOfWork`.
+- A route is made with `route` of `server/depends.ts` and added with `addRoute` of
+  `server/hono.ts`; it reads what came from outside with `readInput` of `server/input.ts`.
+  A repository is made from the database it is given (`createGenreRepository(database)`), so
+  that the same code runs on the pool, inside a unit of work and on a test database.
 - A migration that is merged is never changed: write the next one.
 - Never print, log or paste the contents of `.env`.
 
@@ -149,8 +154,8 @@ The versions in `package.json` are fixed: do not change them.
 - A change of code changes the documents in the same pull request. After a rename, add the old
   name to `OLD_NAMES` in `tests/rules/`. (test)
 
-- Each test run makes its own database on the server that `DB_*` names and drops it at the end,
-  and takes free ports. Two developers may test at the same time; no test starts Docker.
+- Each test run makes its own database on the server that `DB_*` names and drops it at the end
+  (`tests/helpers/test-database.ts`), and takes free ports. Two developers may test at the same time; no test starts Docker.
 - Do not ask a person while you work. Where the PRD is silent, take the simplest way and write
   it in the README.
 - Split the PRD into stories yourselves. Every change reaches main through a pull request that
@@ -163,7 +168,8 @@ The versions in `package.json` are fixed: do not change them.
   the limit.
 - Refactoring first, features after. The next change opens only when main is green.
 - First one file as the example to look at; the rest follows that file. For new code the
-  examples are here already: `server/config.ts` with `server/config.test.ts`,
-  `server/authorization/permissions.ts`, `server/depends.ts` with its test, and `fake-google/`
-  (one role a file). Do not wait for another one.
+  examples are here already: `server/taxonomy/` is one whole concept from the address to the
+  database with its three kinds of tests: make every other folder the same way. Also
+  `server/config.ts` with `server/config.test.ts`, `server/authorization/permissions.ts`,
+  `server/depends.ts` and `fake-google/` (one role a file). Do not wait for another one.
 - Add the test that finds the old form, so that it does not come back.

@@ -19,6 +19,25 @@
 
 역할과 권한은 [`authorization/permissions.ts`](authorization/permissions.ts) 한 파일에만 적습니다. 주소가 필요한 것을 받는 방법은 [`depends.ts`](depends.ts)에 있습니다.
 
+## 본보기: `taxonomy/`
+
+주소에서 데이터베이스까지 한 개념을 끝까지 만든 폴더입니다. 다른 폴더도 똑같이 만듭니다.
+
+```
+GET /api/v1/genres
+  → app.ts (모든 주소가 모이는 곳)  → middleware/request-id.ts
+  → taxonomy/routes.ts (주소)       → taxonomy/repository.ts (데이터베이스)
+  → taxonomy/rules.ts (규칙)        → 대답 (contract/genres.ts의 모양)
+```
+
+| 파일 | 하는 일 |
+|---|---|
+| [`app.ts`](app.ts) | Hono 앱 하나. middleware의 순서와 폴더마다의 주소를 여기서 더함 |
+| [`hono.ts`](hono.ts) | `addRoute`: 주소 하나를 앱과 `openapi.json`에 함께 더함 |
+| [`input.ts`](input.ts) | `readInput`: 요청에서 온 값을 `contract/`의 모양으로 확인 |
+| [`start.ts`](start.ts) | 서버가 시작할 때 한 번 하는 일 (표 만들기, 처음 장르) |
+| [`../contract/`](../contract) | 요청과 대답의 모양. 서버와 화면이 함께 씀 |
+
 ## 폴더 안의 파일
 
 | 파일 | 하는 일 |

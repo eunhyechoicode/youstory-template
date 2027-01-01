@@ -24,6 +24,7 @@ npm run dev                     # 사이트 http://localhost:3000, 가짜 구글
 | `app/` | 화면 | [`app/README.md`](app/README.md) |
 | `components/` | 화면의 부품 (shadcn과 wrapper) | [`components/README.md`](components/README.md) |
 | `server/` | 서버. 나중에 FastAPI로 떼어 낼 수 있습니다 | [`server/README.md`](server/README.md) |
+| `contract/` | 요청과 대답의 모양. 서버와 화면이 함께 씁니다 | |
 | `games/` | 게임. 폴더 하나가 게임 하나 | [`games/README.md`](games/README.md) |
 | `fake-google/` | 개발과 테스트에서 구글 로그인을 대신하는 것 | [`fake-google/README.md`](fake-google/README.md) |
 | `samples/` | 테스트와 시연에 쓰는 영상 | [`samples/README.md`](samples/README.md) |

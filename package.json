@@ -11,9 +11,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "tsx --test \"tests/rules/*.test.mjs\" \"server/**/*.test.ts\" \"fake-google/*.test.ts\"",
+    "test": "tsx --env-file=.env --test \"tests/rules/*.test.mjs\" \"server/**/*.test.ts\" \"fake-google/*.test.ts\"",
     "ui:add": "node scripts/ui.mjs",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "openapi": "tsx scripts/openapi.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
