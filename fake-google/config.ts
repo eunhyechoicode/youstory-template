@@ -14,5 +14,10 @@ export function readSettings(env: Record<string, string | undefined> = process.e
   if (new URL(issuer ?? '').hostname !== 'localhost') {
     throw new Error('OIDC_ISSUER가 http://localhost:<port>일 때만 가짜 구글을 켭니다.')
   }
-  return { issuer: issuer ?? '', clientId: clientId ?? '', clientSecret: clientSecret ?? '', redirectUris: [redirectUri ?? ''] }
+  return {
+    issuer: issuer ?? '',
+    clientId: clientId ?? '',
+    clientSecret: clientSecret ?? '',
+    redirectUris: [redirectUri ?? ''],
+  }
 }

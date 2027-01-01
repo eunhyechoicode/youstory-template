@@ -10,10 +10,10 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?run npm run setup first}
       POSTGRES_DB: ${DB_NAME:?run npm run setup first}
     # 이 컴퓨터에서만 접속할 수 있습니다.
-    ports: ["127.0.0.1:${DB_PORT:?run npm run setup first}:5432"]
-    volumes: ["db:/var/lib/postgresql"]
+    ports: ['127.0.0.1:${DB_PORT:?run npm run setup first}:5432']
+    volumes: ['db:/var/lib/postgresql']
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
       interval: 2s
       retries: 30
 volumes:

@@ -20,7 +20,9 @@ const old = existsSync('.env') ? readFileSync('.env', 'utf8') : ''
 const have = parseEnv(old)
 const added = [...text.matchAll(/^(\w+)=/gm)].map((match) => match[1]).filter((name) => !(name in have))
 if (added.length > 0) {
-  const lines = added.map((name) => `${name}=${process.env[name] || example[name] || randomBytes(24).toString('hex')}\n`)
+  const lines = added.map(
+    (name) => `${name}=${process.env[name] || example[name] || randomBytes(24).toString('hex')}\n`,
+  )
   appendFileSync('.env', (old && !old.endsWith('\n') ? '\n' : '') + lines.join(''), { mode: 0o600 })
 }
 console.log(added.length > 0 ? `.env에 더했습니다: ${added.join(', ')}` : '.env에 빠진 이름이 없습니다.')

@@ -12,7 +12,10 @@ const good = {
 
 test('reads the same four settings as the app', () => {
   assert.deepEqual(readSettings(good), {
-    issuer: good.OIDC_ISSUER, clientId: 'id', clientSecret: 'secret', redirectUris: [good.OIDC_REDIRECT_URI],
+    issuer: good.OIDC_ISSUER,
+    clientId: 'id',
+    clientSecret: 'secret',
+    redirectUris: [good.OIDC_REDIRECT_URI],
   })
 })
 

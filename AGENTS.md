@@ -4,7 +4,7 @@ The PRD (`docs/youstory-prd.html`) says what to build; this file says how the co
 Where the two differ, the PRD wins: say so in the pull request and correct this file there. These rules hold from
 the first commit, so that no time goes into refactoring later. A reviewer checks every
 change against them. A rule marked (test) has a test that fails when it is broken: most are
-in `tests/rules.test.mjs`. Add to those tests when you find a new old form. Never loosen,
+in `tests/rules/`. Add to those tests when you find a new old form. Never loosen,
 skip or delete one to get green.
 
 Read first: `server/README.md` (what each folder is) and `server/PATTERNS.md` (which design
@@ -19,7 +19,8 @@ pattern stands where, and why).
 | `npm run db:generate` | writes the next SQL migration from `server/db/schema.ts` |
 | `npm run openapi`, `npm run test:e2e` | not in the starter: add them (OpenAPI file and types; Playwright, also in CI) |
 | `npm run dev` | the site on port 3000 and the fake Google on 9000 |
-| `node --test tests/rules.test.mjs` | the rules below, in a second |
+| `node --test "tests/rules/*.test.mjs"` | the rules below, in a second |
+| `npm run format` | Prettier writes the one form of the code; CI runs `format:check` |
 | `npm run build`, `typecheck`, `lint`, `test` | all four pass before a pull request is opened |
 
 Node cannot run an `enum` by itself: tests and scripts run with `tsx`, as `npm test` does.
@@ -55,6 +56,29 @@ The versions in `package.json` are fixed: do not change them.
 - The same thing has the same name in the settings, the code, the documents and the UI.
 - A fixed set of words (role, permission, activity, rating, badge, status) is an `enum`,
   defined once beside what it describes. No bare string stands in its place. (test)
+- Files and folders are in kebab-case and named after the one thing they do: `create-game.ts`,
+  never `utils`, `helpers`, `common`, `types` or `constants`. A type stands with the code it
+  describes. (test)
+- Export by name. A default export only where Next.js or a tool reads it (`page.tsx`,
+  `layout.tsx`, `*.config.ts`). (test)
+- In TypeScript: `camelCase` for values and functions, `PascalCase` for types, components and
+  enums, `UPPER_CASE` for a constant of the module. A function starts with a verb, a question
+  with `is`, `has` or `can`.
+
+## The server's addresses and the database
+- An address names things in the plural and in kebab-case: `/api/v1/series/:id/episodes`. An
+  action that is no plain change is a verb at the end: `POST /api/v1/series/:id/hide`.
+- JSON is in camelCase. A time is ISO 8601 with its offset. A list answers
+  `{ "items": [...], "nextCursor": "..." | null }`. Creating answers 201, deleting 204, and
+  every error has the shape of `server/errors.ts`.
+- Tables and columns are in snake_case; the code reads them in camelCase through
+  `server/db/schema.ts`. A table of things is plural (`episodes`); the PRD's names stand as
+  written (`request_log`, `user_roles`).
+- Every table has `id` (uuid, made by the database) and `created_at`. A time is `timestamptz`,
+  named `..._at`, and its value comes from `clock.ts`, never from the database. A link to
+  another table is `<thing>_id` with a foreign key.
+- What must never be wrong is also a constraint of the database (unique, not null, check), not
+  only a rule in the code.
 
 ## Shape of the code
 - Folders in `server/` follow concepts. One question decides where a file stands: what role
@@ -70,13 +94,22 @@ The versions in `package.json` are fixed: do not change them.
     except a `route.ts` that only passes the request on.
   - `accounting`, `ranking`, `badges`, `placement`: a later one uses an earlier one, never the
     other way.
+- ESLint holds the numbers: a function has at most 80 lines, 4 parameters, 3 levels of
+  nesting and a complexity of 10; no nested `? :`, no `else` after `return`, no `!` after a
+  value. Do not change `eslint.config.mjs` or `.prettierrc.json`.
 - Use a design pattern where it has a real use; build no framework ahead of need.
 - No `any`, `@ts-ignore`, `@ts-expect-error` or `eslint-disable`. (test)
 - A new npm package needs a reason in the pull request. Look first whether Node, Next.js or
   the code here does it already.
 
 ## Screens
-- Libraries: Tailwind CSS and shadcn/ui. Read `components/README.md`.
+- Libraries: Tailwind CSS and shadcn/ui. Read `components/README.md` and `app/README.md`.
+- A screen is a server component. A file starts with `'use client'` only when it needs the
+  browser (state, events, the player, the game frame), and its first comment says why.
+- A screen calls the server only through the functions of `app/api.ts`, with the types made
+  from `server/openapi.json`. No `fetch` elsewhere in `app/`. (test)
+- Parts that only screens use stand in `app/_components/`; a part for one screen stands beside
+  its `page.tsx`. Every control the PRD names carries its `data-testid`.
 - A screen takes every component from one door: `import { Button, Card } from '@/components'`.
   Never from `components/ui/` or `components/wrappers/`. (test)
 - `components/index.ts` is written by `npm run ui:add`: one line a component, from the wrapper
@@ -114,7 +147,7 @@ The versions in `package.json` are fixed: do not change them.
 - A test never imports another test. Helpers that several tests use stand in `tests/helpers/`.
   (test) Tests of the whole repository and browser tests stand in `tests/`.
 - A change of code changes the documents in the same pull request. After a rename, add the old
-  name to `OLD_NAMES` in `tests/rules.test.mjs`. (test)
+  name to `OLD_NAMES` in `tests/rules/`. (test)
 
 - Each test run makes its own database on the server that `DB_*` names and drops it at the end,
   and takes free ports. Two developers may test at the same time; no test starts Docker.

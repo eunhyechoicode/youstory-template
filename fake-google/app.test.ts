@@ -11,12 +11,13 @@ let issuer = ''
 let server: Server
 
 // 비어 있는 포트를 하나 받아 옵니다. 그래서 두 사람이 동시에 테스트해도 부딪히지 않습니다.
-const freePort = () => new Promise<number>((resolve) => {
-  const probe = createServer().listen(0, 'localhost', () => {
-    const { port } = probe.address() as AddressInfo
-    probe.close(() => resolve(port))
+const freePort = () =>
+  new Promise<number>((resolve) => {
+    const probe = createServer().listen(0, 'localhost', () => {
+      const { port } = probe.address() as AddressInfo
+      probe.close(() => resolve(port))
+    })
   })
-})
 
 before(async () => {
   const port = await freePort()
@@ -34,8 +35,13 @@ async function signIn(config: oidc.Configuration, account: string, change: Recor
   const nonce = oidc.randomNonce()
   const state = oidc.randomState()
   const address = oidc.buildAuthorizationUrl(config, {
-    redirect_uri: redirectUri, scope: 'openid email profile', state, nonce,
-    code_challenge: await oidc.calculatePKCECodeChallenge(verifier), code_challenge_method: 'S256', ...change,
+    redirect_uri: redirectUri,
+    scope: 'openid email profile',
+    state,
+    nonce,
+    code_challenge: await oidc.calculatePKCECodeChallenge(verifier),
+    code_challenge_method: 'S256',
+    ...change,
   })
   const shown = await fetch(address)
   const body = new URLSearchParams(address.searchParams)

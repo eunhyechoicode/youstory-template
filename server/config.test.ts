@@ -8,7 +8,9 @@ const example = parseEnv(readFileSync(new URL('../.env.example', import.meta.url
 const filled = { ...example, OIDC_CLIENT_SECRET: 'hush-1', DB_PASSWORD: 'hush-2' }
 
 test('.env.example has every setting, and leaves only the secrets empty', () => {
-  assert.throws(() => readConfig(example), { message: '설정이 없거나 틀렸습니다: OIDC_CLIENT_SECRET (비어 있음), DB_PASSWORD (비어 있음)' })
+  assert.throws(() => readConfig(example), {
+    message: '설정이 없거나 틀렸습니다: OIDC_CLIENT_SECRET (비어 있음), DB_PASSWORD (비어 있음)',
+  })
   assert.equal(readConfig(filled).db.password.reveal(), 'hush-2')
 })
 
@@ -30,7 +32,12 @@ test('a printed config does not show a secret', () => {
 test('.env.example marks exactly the empty settings as [SECRET]', () => {
   const text = readFileSync(new URL('../.env.example', import.meta.url), 'utf8')
   const marked = [...text.matchAll(/^# \[SECRET\] .+\n(\w+)=/gm)].map((match) => match[1])
-  assert.deepEqual(marked.sort(), Object.keys(example).filter((name) => example[name] === '').sort())
+  assert.deepEqual(
+    marked.sort(),
+    Object.keys(example)
+      .filter((name) => example[name] === '')
+      .sort(),
+  )
 })
 
 test('a wrong setting is named with what is allowed, and its value is not shown', () => {

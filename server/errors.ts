@@ -20,11 +20,17 @@ const STATUS: Record<ErrorCode, number> = {
 /** message는 사용자에게 보입니다: 무엇이 잘못됐고 무엇을 하면 되는지 씁니다. */
 export class AppError extends Error {
   readonly code: ErrorCode
-  constructor(code: ErrorCode, message: string) { super(message); this.code = code }
+  constructor(code: ErrorCode, message: string) {
+    super(message)
+    this.code = code
+  }
 }
 
 /** 모르는 오류는 자세한 내용을 밖으로 보내지 않습니다. 로그에서 요청 번호로 찾습니다. */
 export function toErrorResponse(error: unknown, requestId: string): Response {
   const known = error instanceof AppError ? error : new AppError(ErrorCode.Unexpected, '잠시 뒤에 다시 시도해 주세요.')
-  return Response.json({ error: { code: known.code, message: known.message, requestId } }, { status: STATUS[known.code] })
+  return Response.json(
+    { error: { code: known.code, message: known.message, requestId } },
+    { status: STATUS[known.code] },
+  )
 }

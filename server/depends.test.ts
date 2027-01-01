@@ -27,9 +27,14 @@ test('a test puts a fake in the place of a dependency', async () => {
 })
 
 test('a dependency that refuses stops the route before it starts', async () => {
-  const refuse: Dep<never> = () => { throw new Error('login_required') }
+  const refuse: Dep<never> = () => {
+    throw new Error('login_required')
+  }
   let started = false
-  const hidden = route({ refuse }, async () => { started = true; return new Response('') })
+  const hidden = route({ refuse }, async () => {
+    started = true
+    return new Response('')
+  })
   await assert.rejects(hidden(request), /login_required/)
   assert.equal(started, false)
 })

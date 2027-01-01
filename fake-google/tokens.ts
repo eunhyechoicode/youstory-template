@@ -9,7 +9,13 @@ const TOKEN_LIFETIME_SECONDS = 3600
 const KEY_ID = 'fake-google-key'
 export const SCOPES = ['openid', 'email', 'profile']
 
-type Grant = { email: string; redirectUri: string | null; nonce: string | null; challenge: string | null; expiresAt: number }
+type Grant = {
+  email: string
+  redirectUri: string | null
+  nonce: string | null
+  challenge: string | null
+  expiresAt: number
+}
 
 // 가짜 구글의 시각은 진짜 시각입니다. 앱의 테스트용 시계(server/clock.ts)와 상관없습니다.
 const nowMs = (): number => Date.now()
@@ -52,7 +58,8 @@ export function createTokens({ issuer, clientId, clientSecret }: Settings) {
 
     /** 코드를 토큰으로 바꿉니다. 코드는 맞든 틀리든 한 번 쓰면 없어집니다. */
     exchange(form: URLSearchParams, [id, secret]: (string | null)[]) {
-      if (id !== clientId || secret !== clientSecret) throw new OAuthError('invalid_client', 'The client id or secret is wrong', 401)
+      if (id !== clientId || secret !== clientSecret)
+        throw new OAuthError('invalid_client', 'The client id or secret is wrong', 401)
       if (form.get('grant_type') !== 'authorization_code') {
         throw new OAuthError('unsupported_grant_type', 'grant_type must be authorization_code')
       }
@@ -83,7 +90,8 @@ export function createTokens({ issuer, clientId, clientSecret }: Settings) {
 
     profileFor(accessToken: string): Profile {
       const entry = accessTokens.get(accessToken)
-      if (!entry || entry.expiresAt < nowMs()) throw new OAuthError('invalid_token', 'The access token is wrong or expired', 401)
+      if (!entry || entry.expiresAt < nowMs())
+        throw new OAuthError('invalid_token', 'The access token is wrong or expired', 401)
       return entry.profile
     },
   }

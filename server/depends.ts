@@ -8,18 +8,26 @@ type Values<D> = { [K in keyof D]: D[K] extends Dep<infer T> ? T : never }
 
 export const overrides = new Map<Dep<unknown>, Dep<unknown>>()
 
-export function route<D extends Record<string, Dep<unknown>>>(deps: D, handler: (values: Values<D>, ctx: Context) => Promise<Response>) {
+export function route<D extends Record<string, Dep<unknown>>>(
+  deps: D,
+  handler: (values: Values<D>, ctx: Context) => Promise<Response>,
+) {
   return async (request: Request, params: Record<string, string> = {}): Promise<Response> => {
     const cache = new Map<Dep<unknown>, Promise<unknown>>()
     const ctx: Context = {
-      request, params,
+      request,
+      params,
       get<T>(dep: Dep<T>): Promise<T> {
-        if (!cache.has(dep)) cache.set(dep, Promise.resolve().then(() => (overrides.get(dep) ?? dep)(ctx)))
+        if (!cache.has(dep))
+          cache.set(
+            dep,
+            Promise.resolve().then(() => (overrides.get(dep) ?? dep)(ctx)),
+          )
         return cache.get(dep) as Promise<T>
       },
     }
     const values: Record<string, unknown> = {}
-    for (const name in deps) values[name] = await ctx.get(deps[name]!)
+    for (const [name, dep] of Object.entries(deps)) values[name] = await ctx.get(dep)
     return handler(values as Values<D>, ctx)
   }
 }

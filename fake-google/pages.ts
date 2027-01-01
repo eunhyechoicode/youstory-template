@@ -16,7 +16,8 @@ export function accountsPage(query: URLSearchParams): string {
     .map(([name, value]) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`)
     .join('')
   const buttons = ACCOUNTS.map(
-    ({ email, name }) => `<button name="account" value="${email}" data-testid="account-${email}">${name} (${email})</button>`,
+    ({ email, name }) =>
+      `<button name="account" value="${email}" data-testid="account-${email}">${name} (${email})</button>`,
   ).join('')
   return page(`<h1>가짜 구글 로그인</h1><p>개발과 테스트에만 씁니다.</p>
 <form method="post" action="/authorize">${hidden}${buttons}

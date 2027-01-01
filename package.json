@@ -9,7 +9,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "tsx --test tests/rules.test.mjs \"server/**/*.test.ts\" \"fake-google/*.test.ts\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tsx --test \"tests/rules/*.test.mjs\" \"server/**/*.test.ts\" \"fake-google/*.test.ts\"",
     "ui:add": "node scripts/ui.mjs",
     "db:generate": "drizzle-kit generate"
   },
@@ -40,6 +42,7 @@
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.18",
     "typescript": "6.0.3"

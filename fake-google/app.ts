@@ -47,12 +47,15 @@ export function createFakeGoogle(settings: Settings): Server {
       const form = await readForm(request)
       return { json: tokens.exchange(form, clientOf(request, form)) }
     },
-    'GET /userinfo': (request) => ({ json: tokens.profileFor((request.headers.authorization ?? '').replace(/^Bearer /, '')) }),
+    'GET /userinfo': (request) => ({
+      json: tokens.profileFor((request.headers.authorization ?? '').replace(/^Bearer /, '')),
+    }),
   }
 
   // 사람이 보는 주소(/authorize)의 오류는 화면으로, 나머지는 규격의 JSON으로 대답합니다.
   const answerError = (error: unknown, path: string): Answer => {
-    const { code, status, message } = error instanceof OAuthError ? error : new OAuthError('server_error', 'Server error', 500)
+    const { code, status, message } =
+      error instanceof OAuthError ? error : new OAuthError('server_error', 'Server error', 500)
     if (path === '/authorize') return { status, html: errorPage(code, message) }
     return { status, json: { error: code, error_description: message } }
   }
@@ -61,10 +64,16 @@ export function createFakeGoogle(settings: Settings): Server {
     const url = new URL(request.url ?? '/', settings.issuer)
     const handler = routes[`${request.method} ${url.pathname}`]
     const answer = handler
-      ? await Promise.resolve().then(() => handler(request, url.searchParams)).catch((error: unknown) => answerError(error, url.pathname))
+      ? await Promise.resolve()
+          .then(() => handler(request, url.searchParams))
+          .catch((error: unknown) => answerError(error, url.pathname))
       : { status: 404, json: { error: 'not_found' } }
     const type = answer.html === undefined ? 'application/json' : 'text/html; charset=utf-8'
-    const headers = { 'content-type': type, 'cache-control': 'no-store', ...(answer.location ? { location: answer.location } : {}) }
+    const headers = {
+      'content-type': type,
+      'cache-control': 'no-store',
+      ...(answer.location ? { location: answer.location } : {}),
+    }
     response.writeHead(answer.status ?? 200, headers).end(answer.html ?? JSON.stringify(answer.json ?? {}))
   })
 }

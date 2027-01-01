@@ -4,11 +4,21 @@
 /** 화면이나 로그에 찍혀도 값이 보이지 않습니다. 쓸 때만 reveal()을 부릅니다. */
 export class Secret {
   readonly #value: string
-  constructor(value: string) { this.#value = value }
-  reveal(): string { return this.#value }
-  toString(): string { return '[secret]' }
-  toJSON(): string { return '[secret]' }
-  [Symbol.for('nodejs.util.inspect.custom')](): string { return '[secret]' } // console.log
+  constructor(value: string) {
+    this.#value = value
+  }
+  reveal(): string {
+    return this.#value
+  }
+  toString(): string {
+    return '[secret]'
+  }
+  toJSON(): string {
+    return '[secret]'
+  }
+  [Symbol.for('nodejs.util.inspect.custom')](): string {
+    return '[secret]'
+  } // console.log
 }
 
 type Env = Record<string, string | undefined>
@@ -39,7 +49,9 @@ export function readConfig(env: Env) {
       clientSecret: secret('OIDC_CLIENT_SECRET'),
       redirectUri: text('OIDC_REDIRECT_URI'),
     },
-    adminEmails: text('ADMIN_EMAILS').split(',').map((email) => email.trim().toLowerCase()), // 쉼표로 나눔
+    adminEmails: text('ADMIN_EMAILS')
+      .split(',')
+      .map((email) => email.trim().toLowerCase()), // 쉼표로 나눔
     db: {
       host: text('DB_HOST'),
       port: port('DB_PORT'),
