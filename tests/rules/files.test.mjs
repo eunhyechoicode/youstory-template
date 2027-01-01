@@ -4,7 +4,15 @@ import { code, expectNone, files, isCode, isRuleFile, text } from '../helpers/re
 
 const MAX_LINES = 300
 // 바꾼 옛 이름. 코드와 문서에 다시 나오면 안 됩니다.
-const OLD_NAMES = ['DATABASE_URL', 'roles.ts', 'store.ts', 'server.mjs', 'FAKE_GOOGLE_PORT', 'rules.test.mjs']
+const OLD_NAMES = [
+  'DATABASE_URL',
+  'roles.ts',
+  'store.ts',
+  'server.mjs',
+  'FAKE_GOOGLE_PORT',
+  'rules.test.mjs',
+  'database-dependency.ts',
+]
 
 test('a code file has at most 300 lines', () => {
   const long = code

@@ -202,10 +202,14 @@ svg rect{fill:#fff;stroke:var(--dim);stroke-width:1.5}svg .k{fill:#dff0ee;stroke
 <li>쓰지 않는 곳: 권한은 대상을 읽은 다음에야 알 수 있어서 middleware가 아니라 규칙에서 <code>can</code>으로 확인합니다. 활동 기록은 한 일과 함께 저장되어야 해서 따로 알리는 방식(Observer)을 쓰지 않습니다. 장르는 두 층뿐이라 Composite을 쓰지 않습니다.</li></ul>
 <h3>dependency injection: FastAPI의 Depends처럼</h3>
 <p>주소마다 필요한 것을 적으면 <code>server/depends.ts</code>가 준비해서 넣어 줍니다. 이 파일은 시작 저장소에 있고, 라이브러리는 쓰지 않습니다.</p>
-<pre><code>export const hideSeries = route(
-  { user: requirePermission(Permission.SeriesHide), series: seriesRepository },
-  async ({ user, series }, { params }) =&gt; { … })</code></pre>
-<ul><li><code>/api/v1/*</code>의 주소는 모두 <code>route</code>로 만듭니다. 현재 사용자, 권한 확인, repository를 이렇게 받고 주소 안에서 직접 만들지 않습니다.</li>
+<pre><code>addRoute(
+  app,
+  HIDE_SERIES,                 // contract/에 적은 방법, 주소, 대답의 모양
+  { user: requirePermission(Permission.SeriesHide), series: repository(SeriesRepository) },
+  async ({ user, series }, { params }) =&gt; { … },   // 대답할 값을 돌려줌
+)</code></pre>
+<ul><li><code>/api/v1/*</code>의 주소는 모두 <code>addRoute</code> 한 번으로 더합니다. 현재 사용자, 권한 확인, repository를 이렇게 받고 주소 안에서 직접 만들지 않습니다. 주소는 <code>Response</code>가 아니라 대답할 값을 돌려주고, 그 값이 <code>contract/</code>의 모양인지는 <code>addRoute</code>가 확인합니다.</li>
+<li>repository는 데이터베이스를 받아 만드는 class입니다: <code>new GenreRepository(database)</code>. 그래서 같은 코드가 평소에도, unit of work 안에서도, 테스트용 데이터베이스에서도 돌아갑니다.</li>
 <li>같은 dependency는 요청마다 한 번만 실행합니다. 테스트는 <code>overrides</code>로 가짜를 넣고 끝나면 비웁니다.</li>
 <li>모든 요청에 똑같이 하는 일은 middleware, 주소마다 다른 것은 dependency입니다. 대상을 봐야 아는 <code>:own</code> 권한은 <code>requirePermission</code>이 아니라 규칙에서 <code>can</code>으로 확인합니다.</li>
 <li>Unit of Work는 dependency로 만들지 않고 규칙 안에서 부릅니다. 그래야 저장이 끝난 다음에 대답합니다.</li></ul>
