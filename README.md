@@ -30,6 +30,10 @@ npm run dev                     # 사이트 http://localhost:3000, 가짜 구글
 | `samples/` | 테스트와 시연에 쓰는 영상 | [`samples/README.md`](samples/README.md) |
 | `tests/` | 저장소 전체의 규칙 테스트와 브라우저 테스트 | |
 
+## 저장소 설정
+
+`main`을 지키는 규칙은 [`.github/rulesets/`](.github/rulesets/README.md)에 있습니다. 저장소의 주인이 한 번 적용합니다.
+
 ## 진짜 구글로 바꾸는 방법
 
 개발팀이 씁니다.
